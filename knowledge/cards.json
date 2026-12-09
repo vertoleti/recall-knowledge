@@ -1,4 +1,590 @@
 {
   "version": 1,
-  "cards": []
+  "cards": [
+    {
+      "id": "classical-philosophy-001",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is an archē?",
+      "back": "A fundamental or originating principle of reality.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-002",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What did Thales identify as the fundamental principle?",
+      "back": "Water, according to Aristotle's account.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-003",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What was Anaximander's apeiron?",
+      "back": "The indefinite or boundless origin of things.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-004",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What characterizes Heraclitus's conception of reality?",
+      "back": "Change and the tension or unity of opposites within an intelligible order.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-005",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Why does Parmenides challenge ordinary experience?",
+      "back": "He argues that genuine being cannot arise from non-being or perish into it.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-006",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What do Zeno of Elea's paradoxes challenge?",
+      "back": "Ordinary assumptions about motion and plurality.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-007",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are Empedocles's four roots?",
+      "back": "Earth, water, air and fire.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-008",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are the fundamental constituents of Democritean atomism?",
+      "back": "Atoms and void.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-009",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Why is the historical Socrates difficult to reconstruct?",
+      "back": "He left no known philosophical writings; surviving accounts differ.",
+      "type": "basic",
+      "tags": [
+        "Socrates",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-010",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is the Socratic elenchus?",
+      "back": "Questioning that tests a claim by exposing inconsistencies in the interlocutor's commitments.",
+      "type": "basic",
+      "tags": [
+        "Socrates",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-011",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is aporia?",
+      "back": "Puzzlement or an impasse in inquiry.",
+      "type": "basic",
+      "tags": [
+        "Socrates",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-012",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "On what charges was Socrates condemned in 399 BCE?",
+      "back": "Impiety and corrupting the youth.",
+      "type": "basic",
+      "tags": [
+        "Socrates",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-013",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which school did Plato found?",
+      "back": "The Academy in Athens.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-014",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is the central ethical question of Plato's Republic?",
+      "back": "What justice is and why one should live justly.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-015",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What does Plato's cave allegory depict?",
+      "back": "The ascent from appearances toward understanding reality and the difficulty of educating others.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-016",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are the three parts of the soul in the Republic?",
+      "back": "Reason, spirit and appetite.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-017",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What does the Ring of Gyges test?",
+      "back": "Whether people would remain just if wrongdoing could go unpunished.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-018",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Why should philosophers rule according to Plato?",
+      "back": "Their knowledge of the good equips them to govern wisely.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-019",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are Aristotle's four causes?",
+      "back": "Material, formal, efficient and final.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-020",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is a final cause?",
+      "back": "The purpose or end for which something occurs or exists.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-021",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is eudaimonia in Aristotle's ethics?",
+      "back": "Flourishing through activity in accordance with excellence over a complete life.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-022",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How does one acquire moral virtues according to Aristotle?",
+      "back": "By habituation in acting well.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-023",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is Aristotle's doctrine of the mean?",
+      "back": "Virtue often lies between excess and deficiency, relative to the person and circumstances.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-024",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is phronēsis?",
+      "back": "Practical wisdom.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-025",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What distinguishes correct from deviant constitutions in Aristotle's Politics?",
+      "back": "Correct regimes pursue the common advantage; deviant ones serve the rulers' private advantage.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-026",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is the ultimate good for Epicurus?",
+      "back": "Pleasure, particularly freedom from bodily pain and mental disturbance.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-027",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is ataraxia?",
+      "back": "Freedom from mental disturbance.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-028",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Why does Epicurus argue that death should not be feared?",
+      "back": "Death ends sensation; it is not something the dead experience.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-029",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How does Epicurus classify desires?",
+      "back": "Natural and necessary, natural but unnecessary, and empty desires.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-030",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which Roman poet wrote De rerum natura?",
+      "back": "Lucretius.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy"
+    },
+    {
+      "id": "classical-philosophy-031",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Who founded the Stoic school?",
+      "back": "Zeno of Citium.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-032",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are the three branches of Stoic philosophy?",
+      "back": "Logic, physics and ethics.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-033",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is the only unconditional good in Stoicism?",
+      "back": "Virtue.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-034",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What are preferred indifferents?",
+      "back": "Things such as health that normally merit selection without constituting moral goodness.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-035",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What distinction opens Epictetus's Enchiridion?",
+      "back": "What depends on us, such as judgments, versus what does not.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-036",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is Stoic cosmopolitanism?",
+      "back": "The idea that rational human beings belong to a wider moral community.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-037",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Who wrote the Meditations?",
+      "back": "Marcus Aurelius.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-038",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Who wrote the Moral Letters to Lucilius?",
+      "back": "Seneca.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-039",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is epochē?",
+      "back": "Suspension of judgment.",
+      "type": "basic",
+      "tags": [
+        "Skepticism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/skepticism-ancient/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-040",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Why is Pyrrhonism not the doctrine that nothing can be known?",
+      "back": "That doctrine would itself assert a disputed conclusion; the Pyrrhonist continues inquiry.",
+      "type": "basic",
+      "tags": [
+        "Skepticism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/skepticism-ancient/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-041",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Who wrote the Outlines of Pyrrhonism?",
+      "back": "Sextus Empiricus.",
+      "type": "basic",
+      "tags": [
+        "Skepticism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/skepticism-ancient/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-042",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How do Stoicism and Epicureanism differ on the ultimate good?",
+      "back": "Stoicism identifies virtue as the good; Epicureanism identifies pleasure.",
+      "type": "basic",
+      "tags": [
+        "Comparative philosophy",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-043",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How does Aristotle differ from the Stoics on external goods?",
+      "back": "Aristotle recognizes their contribution to flourishing; Stoics deny that they are moral goods.",
+      "type": "basic",
+      "tags": [
+        "Comparative philosophy",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-044",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What is the central ethical ideal of ancient Cynicism?",
+      "back": "Virtue and self-sufficiency through freedom from unnecessary desires and conventions.",
+      "type": "basic",
+      "tags": [
+        "Comparative philosophy",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    },
+    {
+      "id": "classical-philosophy-045",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Who is the best-known ancient Cynic?",
+      "back": "Diogenes of Sinope.",
+      "type": "basic",
+      "tags": [
+        "Comparative philosophy",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy"
+    }
+  ]
 }
