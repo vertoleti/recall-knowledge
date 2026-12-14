@@ -161,8 +161,14 @@ function settings(){
  }
 }
 go()
-if(!db.seeded)published().then(cs=>{
- for(let c of cs)if(!db.cards[c.id]&&!db.removed[c.id])db.cards[c.id]=c
+if(!db.seeded||!db.syriaHistory1)published().then(cs=>{
+ const seen=new Set(all().map(norm))
+ for(let c of cs){
+  if(db.seeded&&!c.id.startsWith('syria-history-'))continue
+  if(!db.cards[c.id]&&!db.removed[c.id]&&!seen.has(norm(c)))db.cards[c.id]=c
+ }
+ db.syriaHistory1=cs.some(c=>c.id==='syria-history-040')
  db.seeded=true;save();if(page==='Today'&&!dlg.open)go()
 }).catch(()=>{})
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+
