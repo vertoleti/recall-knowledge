@@ -48,13 +48,16 @@ function undo(){
  if(prev)db.reviews[c.id]=prev;else delete db.reviews[c.id]
  db.log.pop();last=null;save();start([c,...(page==='Study'?queue:[]).filter(x=>x.id!==c.id)])
 }
+function contextNote(c){
+ return c.context?'<aside style="border-left:3px solid #91b9a8;padding:0 12px;margin:12px 0 16px;font-size:15px;color:#36594e"><b>Context</b><br>'+esc(c.context)+'</aside>':''
+}
 function study(){
  if(!queue.length){main.innerHTML='<h1>Session complete</h1>'+row(button('Today',()=>go(),'go')+(last?button('Undo last rating',undo):''));return}
  let c=queue[0],now=new Date(),old=r(c)
  let state=old?.state!=null?old:FSRS.createEmptyCard(now)
  choices=FSRS.fsrs({request_retention:db.target/100}).repeat(state,now)
  let answer=c.front.includes('{{')?c.front.replace(/\{\{(?:c1::)?(.*?)\}\}/g,'$1')+'\n'+c.back:c.back
- main.innerHTML=row(button('← Finish',()=>go())+(last&&!practice?button('Undo',undo):'')+'<small>'+(practice?'Practice · No scheduling':'Review')+' · '+queue.length+' left</small>')+'<progress max="'+startCount+'" value="'+Math.max(0,startCount-queue.length)+'"></progress>'+panel(meta(c)+(c.image&&/^data:image\/(png|jpeg|webp);base64,/.test(c.image)?'<img alt="Card illustration" src="'+esc(c.image)+'">':'')+'<p class="question">'+esc(question(c))+'</p>'+(typed?'<textarea id=attempt placeholder="Type your answer"></textarea>':'')+'<section hidden><p class="answer">'+esc(answer)+'</p>'+source(c)+'</section>')+'<div id=controls>'+button('Show answer',reveal,'go')+'</div><br>'+row(button('Edit',()=>edit(c))+button('Bury today',()=>{c.bury=today();save();advance()})+button('Suspend',()=>{c.paused=true;save();advance()})+button(typed?'Hide typing':'Type answer',()=>{typed=!typed;go('Study')}))
+ main.innerHTML=row(button('← Finish',()=>go())+(last&&!practice?button('Undo',undo):'')+'<small>'+(practice?'Practice · No scheduling':'Review')+' · '+queue.length+' left</small>')+'<progress max="'+startCount+'" value="'+Math.max(0,startCount-queue.length)+'"></progress>'+panel(meta(c)+(c.image&&/^data:image\/(png|jpeg|webp);base64,/.test(c.image)?'<img alt="Card illustration" src="'+esc(c.image)+'">':'')+'<p class="question">'+esc(question(c))+'</p>'+(typed?'<textarea id=attempt placeholder="Type your answer"></textarea>':'')+'<section hidden><p class="answer">'+esc(answer)+'</p>'+contextNote(c)+source(c)+'</section>')+'<div id=controls>'+button('Show answer',reveal,'go')+'</div><br>'+row(button('Edit',()=>edit(c))+button('Bury today',()=>{c.bury=today();save();advance()})+button('Suspend',()=>{c.paused=true;save();advance()})+button(typed?'Hide typing':'Type answer',()=>{typed=!typed;go('Study')}))
 }
 function reveal(){
  shown=true;$('section').hidden=false
@@ -82,12 +85,12 @@ function library(){
  function render(){
  query=$('#find').value;deck=$('#deck').value||'';filter=$('#filter').value
  let a=all().filter(c=>match(c)&&[c.front,c.back,c.source,tags(c)].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||({Due:due(c)&&r(c),New:!r(c),Suspended:c.paused,Buried:c.bury===today(),Difficult:r(c)?.lapses>=2||r(c)?.difficulty>=8,'Missing source':!c.source})[filter]))
- $('#list').innerHTML='<p>'+a.length+' results</p>'+row(button('Practice results',()=>start(a.filter(active),true))+button('Export TSV',()=>download('cards.tsv','#separator:Tab\n#html:false\n#tags column:3\n'+a.map(c=>[question(c),c.back,tags(c).replaceAll(', ',' ')].map(v=>v.replace(/[\t\r\n]/g,' ')).join('\t')).join('\n'))))+a.map(c=>panel(meta(c)+'<b>'+esc(question(c))+'</b><p>'+esc(c.back)+'</p>'+source(c)+'<small>'+(c.paused?'Suspended':c.bury===today()?'Buried':r(c)?'Due '+new Date(r(c).due).toLocaleString():'New')+'</small>'+row(button('Edit',()=>edit(c))+button(c.paused?'Resume':'Suspend',()=>{c.paused=!c.paused;save();render()})+button('Delete',()=>{if(confirm('Remove card and its schedule?')){delete db.cards[c.id];delete db.reviews[c.id];db.removed[c.id]=true;last=null;save();render()}})))).join('')
+ $('#list').innerHTML='<p>'+a.length+' results</p>'+row(button('Practice results',()=>start(a.filter(active),true))+button('Export TSV',()=>download('cards.tsv','#separator:Tab\n#html:false\n#tags column:3\n'+a.map(c=>[question(c),c.back,tags(c).replaceAll(', ',' ')].map(v=>v.replace(/[\t\r\n]/g,' ')).join('\t')).join('\n'))))+a.map(c=>panel(meta(c)+'<b>'+esc(question(c))+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+source(c)+'<small>'+(c.paused?'Suspended':c.bury===today()?'Buried':r(c)?'Due '+new Date(r(c).due).toLocaleString():'New')+'</small>'+row(button('Edit',()=>edit(c))+button(c.paused?'Resume':'Suspend',()=>{c.paused=!c.paused;save();render()})+button('Delete',()=>{if(confirm('Remove card and its schedule?')){delete db.cards[c.id];delete db.reviews[c.id];db.removed[c.id]=true;last=null;save();render()}})))).join('')
  }
  render()
 }
 function edit(c={},draft=false){
- dlg.innerHTML='<form><h2>'+(c.id?'Edit':'Add')+' card</h2>'+['deck','front','back','tags','source'].map(k=>'<label>'+k.toUpperCase()+(k==='front'?' · Use {{words}} for one blank':'')+(k==='front'||k==='back'?'<textarea required name="'+k+'">'+esc(c[k])+'</textarea>':'<input name="'+k+'" value="'+esc(k==='tags'?tags(c):k==='deck'?c.deck||deck||'General knowledge':c[k])+'">')+'</label>').join('')+'<label>Optional image (under 500 KB)<input type=file accept="image/png,image/jpeg,image/webp"></label><button class=go>Save card</button> <button type=button>Cancel</button></form>'
+ dlg.innerHTML='<form><h2>'+(c.id?'Edit':'Add')+' card</h2>'+['deck','front','back','context','tags','source'].map(k=>'<label>'+k.toUpperCase()+(k==='front'?' · Use {{words}} for one blank':'')+(k==='front'||k==='back'||k==='context'?'<textarea '+(k==='context'?'':'required')+' name="'+k+'">'+esc(c[k])+'</textarea>':'<input name="'+k+'" value="'+esc(k==='tags'?tags(c):k==='deck'?c.deck||deck||'General knowledge':c[k])+'">')+'</label>').join('')+'<label>Optional image (under 500 KB)<input type=file accept="image/png,image/jpeg,image/webp"></label><button class=go>Save card</button> <button type=button>Cancel</button></form>'
  dlg.showModal();$('dialog [type=button]').onclick=()=>dlg.close()
  $('form').onsubmit=async e=>{
  e.preventDefault()
@@ -129,9 +132,9 @@ function preview(raw){
 }
 function inbox(){
  let ids=new Set(Object.keys(db.cards)),seen=new Set(all().map(norm))
- main.innerHTML='<h1>Import</h1><p>Paste a ChatGPT card set or choose a JSON or tab-separated file. Only selected cards will be added to this device.</p><details><summary>Prompt for ChatGPT</summary><p>From the attached text propose 10 standalone recall questions, including causes and consequences. Return only a JSON array with id, deck, front, back, tags (array), source (document and page), sourceTitle. Keep answers short. Mark interpretations and omit unsupported claims.</p></details><textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file>'+row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{batch=(await published()).filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front);if(!batch.length)alert('Already up to date');go('Import')}catch(e){alert(e.message)}}))+(batch.length?'<h2>Review suggestions</h2>'+batch.map(c=>{
+ main.innerHTML='<h1>Import</h1><p>Paste a ChatGPT card set or choose a JSON or tab-separated file. Only selected cards will be added to this device.</p><details><summary>Prompt for ChatGPT</summary><p>From the attached text propose 10 standalone recall questions, including causes and consequences. Return only a JSON array with id, deck, front, back, context (one short explanation of why the answer matters), tags (array), source (document and page), sourceTitle. Keep answers short. Mark interpretations and omit unsupported claims.</p></details><textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file>'+row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{batch=(await published()).filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front);if(!batch.length)alert('Already up to date');go('Import')}catch(e){alert(e.message)}}))+(batch.length?'<h2>Review suggestions</h2>'+batch.map(c=>{
  let existing=ids.has(c.id),dup=seen.has(norm(c));ids.add(c.id);seen.add(norm(c))
- return panel('<label><input class=pick type=checkbox '+((c._selected??!(existing||dup))?'checked':'')+'> '+(existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include')+'</label>'+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+row(source(c)+button('Edit',()=>edit(c,true))))
+ return panel('<label><input class=pick type=checkbox '+((c._selected??!(existing||dup))?'checked':'')+'> '+(existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include')+'</label>'+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+row(source(c)+button('Edit',()=>edit(c,true))))
  }).join('')+button('Add selected',()=>{
  let count=0
  document.querySelectorAll('.pick').forEach((el,i)=>{if(el.checked){let c=batch[i];delete c._selected;if(db.cards[c.id])c.id=uid();db.cards[c.id]=c;delete db.removed[c.id];count++}})
@@ -161,12 +164,16 @@ function settings(){
  }
 }
 go()
-if(!db.seeded||!db.syriaHistory1)published().then(cs=>{
+if(!db.seeded||!db.syriaHistory1||!db.syriaContext1)published().then(cs=>{
  const seen=new Set(all().map(norm))
  for(let c of cs){
+  const local=db.cards[c.id]
+  if(c.context && local && local.context===undefined && local.front===c.front && local.back===c.back)local.context=c.context
+  if(db.syriaHistory1)continue
   if(db.seeded&&!c.id.startsWith('syria-history-'))continue
   if(!db.cards[c.id]&&!db.removed[c.id]&&!seen.has(norm(c)))db.cards[c.id]=c
  }
+ db.syriaContext1=cs.filter(c=>c.id.startsWith("syria-history-")&&c.context).length>=40
  db.syriaHistory1=cs.some(c=>c.id==='syria-history-040')
  db.seeded=true;save();if(page==='Today'&&!dlg.open)go()
 }).catch(()=>{})
