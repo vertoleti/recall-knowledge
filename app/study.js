@@ -34,10 +34,29 @@ function go(p='Today'){
 function home(){
  let cs=all(),q=ready(cs),n=q.filter(c=>r(c)).length
  main.innerHTML='<small>'+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</small><article class="hero"><h1>'+(q.length?q.length+' cards ready':cs.length?'Caught up':'Build your first deck')+'</h1><p>'+n+' due · '+(q.length-n)+' new · '+logs().length+' ratings today</p>'+button(q.length?'Start review →':cs.length?'Browse cards':'Import cards',()=>q.length?start(q):go(cs.length?'Cards':'Import'))+'</article><h2>Decks</h2>'
- for(let d of new Set(cs.map(c=>c.deck))){
- let a=cs.filter(c=>c.deck===d),q=ready(a),next=a.filter(c=>active(c)&&r(c)&&!due(c)).map(c=>r(c).due).sort((a,b)=>a-b)[0]
- main.innerHTML+=panel('<h2>'+esc(d)+'</h2><progress value="'+a.filter(r).length+'" max="'+a.length+'"></progress><p>'+a.filter(r).length+' of '+a.length+' introduced'+(next?' · Next '+new Date(next).toLocaleString():'')+'</p>'+row((q.length?button('Study '+q.length,()=>start(q),'go'):'')+button('Browse',()=>{deck=d;filter=query='';go('Cards')})+button('Practice',()=>start(a.filter(active),true))))
+ const groups=new Map()
+ for(const c of cs){
+  if(!groups.has(c.deck))groups.set(c.deck,[])
+  groups.get(c.deck).push(c)
  }
+ let rows=''
+ for(const [d,a] of groups){
+  const cards=ready(a), introduced=a.filter(r).length
+  const next=a.reduce((t,c)=>active(c)&&r(c)&&!due(c)?Math.min(t,r(c).due):t,Infinity)
+  const browse=()=>{deck=d;filter=query='';go('Cards')}
+  const primary=cards.length?button('Study '+cards.length,()=>start(cards),'go'):button('Browse',browse)
+  const topics=[...new Set(a.map(c=>c.topic).filter(Boolean))]
+  const tools=row((cards.length?button('Browse',browse):'')+button('Practice',()=>start(a.filter(active),true)))
+  const practiceTopics=topics.length?'<div class="topics"><small>Practice by topic</small>'+topics.map(topic=>{
+   const subset=a.filter(c=>c.topic===topic&&active(c))
+   return subset.length?button(esc(topic)+' <span>'+subset.length+'</span>',()=>start(subset,true)):''
+  }).join('')+'</div>':''
+  rows+='<article class="deck-row"><details><summary><b>'+esc(d)+'</b><small>'+introduced+' / '+a.length+' introduced</small></summary>'+
+    '<progress aria-label="Cards introduced" value="'+introduced+'" max="'+a.length+'"></progress>'+
+    (next<Infinity?'<small>Next review · '+new Date(next).toLocaleString()+'</small>':'')+tools+practiceTopics+
+    '</details>'+primary+'</article>'
+ }
+ main.innerHTML+='<div class="decks">'+rows+'</div>'
  if(last)main.innerHTML+=button('Undo last rating',undo)
 }
 function start(cs,p=false){if(!cs.length)return alert('No eligible cards');practice=p;queue=cs.slice();startCount=queue.length;shown=false;go('Study')}
@@ -84,7 +103,7 @@ function library(){
  }
  function render(){
  query=$('#find').value;deck=$('#deck').value||'';filter=$('#filter').value
- let a=all().filter(c=>match(c)&&[c.front,c.back,c.source,tags(c)].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||({Due:due(c)&&r(c),New:!r(c),Suspended:c.paused,Buried:c.bury===today(),Difficult:r(c)?.lapses>=2||r(c)?.difficulty>=8,'Missing source':!c.source})[filter]))
+ let a=all().filter(c=>match(c)&&[c.front,c.back,c.context,c.source,c.topic,tags(c)].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||({Due:due(c)&&r(c),New:!r(c),Suspended:c.paused,Buried:c.bury===today(),Difficult:r(c)?.lapses>=2||r(c)?.difficulty>=8,'Missing source':!c.source})[filter]))
  $('#list').innerHTML='<p>'+a.length+' results</p>'+row(button('Practice results',()=>start(a.filter(active),true))+button('Export TSV',()=>download('cards.tsv','#separator:Tab\n#html:false\n#tags column:3\n'+a.map(c=>[question(c),c.back,tags(c).replaceAll(', ',' ')].map(v=>v.replace(/[\t\r\n]/g,' ')).join('\t')).join('\n'))))+a.map(c=>panel(meta(c)+'<b>'+esc(question(c))+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+source(c)+'<small>'+(c.paused?'Suspended':c.bury===today()?'Buried':r(c)?'Due '+new Date(r(c).due).toLocaleString():'New')+'</small>'+row(button('Edit',()=>edit(c))+button(c.paused?'Resume':'Suspend',()=>{c.paused=!c.paused;save();render()})+button('Delete',()=>{if(confirm('Remove card and its schedule?')){delete db.cards[c.id];delete db.reviews[c.id];db.removed[c.id]=true;last=null;save();render()}})))).join('')
  }
  render()
@@ -130,16 +149,22 @@ function preview(raw){
  batch=(json.cards||json).map(clean);go('Import')
  }catch(e){alert('Check import. '+e.message)}
 }
-function inbox(){
- let ids=new Set(Object.keys(db.cards)),seen=new Set(all().map(norm))
- main.innerHTML='<h1>Import</h1><p>Paste a ChatGPT card set or choose a JSON or tab-separated file. Only selected cards will be added to this device.</p><details><summary>Prompt for ChatGPT</summary><p>From the attached text propose 10 standalone recall questions, including causes and consequences. Return only a JSON array with id, deck, front, back, context (one short explanation of why the answer matters), tags (array), source (document and page), sourceTitle. Keep answers short. Mark interpretations and omit unsupported claims.</p></details><textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file>'+row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{batch=(await published()).filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front);if(!batch.length)alert('Already up to date');go('Import')}catch(e){alert(e.message)}}))+(batch.length?'<h2>Review suggestions</h2>'+batch.map(c=>{
- let existing=ids.has(c.id),dup=seen.has(norm(c));ids.add(c.id);seen.add(norm(c))
- return panel('<label><input class=pick type=checkbox '+((c._selected??!(existing||dup))?'checked':'')+'> '+(existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include')+'</label>'+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+row(source(c)+button('Edit',()=>edit(c,true))))
- }).join('')+button('Add selected',()=>{
+function addSelected(){
  let count=0
  document.querySelectorAll('.pick').forEach((el,i)=>{if(el.checked){let c=batch[i];delete c._selected;if(db.cards[c.id])c.id=uid();db.cards[c.id]=c;delete db.removed[c.id];count++}})
  save();batch=[];alert(count+' added');go()
- },'go'):'')
+ }
+function inbox(){
+ let ids=new Set(Object.keys(db.cards)),seen=new Set(all().map(norm))
+ main.innerHTML='<h1>Import</h1><p>Paste a ChatGPT card set or choose a JSON or tab-separated file. Selected cards stay on this device. Recall does not upload them to GitHub.</p><details><summary>Prompt for ChatGPT</summary><p>From the attached text propose 10 standalone recall questions, including causes and consequences. Return only a JSON array with id, deck, front, back, context (one short explanation of why the answer matters), tags (array), source (document and page), sourceTitle. Keep answers short. Mark interpretations and omit unsupported claims.</p></details><textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file>'+row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{batch=(await published()).filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front);if(!batch.length)alert('Already up to date');go('Import')}catch(e){alert(e.message)}}))+(batch.length?'<h2>Review suggestions</h2>'+row(button('Add selected',addSelected,'go')+'<small id="selection" aria-live="polite"></small>')+batch.map(c=>{
+ let existing=ids.has(c.id),dup=seen.has(norm(c));ids.add(c.id);seen.add(norm(c))
+ return panel('<label><input class=pick type=checkbox '+((c._selected??!(existing||dup))?'checked':'')+'> '+(existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include')+'</label>'+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+row(source(c)+button('Edit',()=>edit(c,true))))
+ }).join('')+button('Add selected',addSelected,'go'):'')
+ if(batch.length){
+  const count=()=>$('#selection').textContent=document.querySelectorAll('.pick:checked').length+' of '+batch.length+' selected'
+  document.querySelectorAll('.pick').forEach(el=>el.onchange=count)
+  count()
+ }
  $('#file').onchange=async e=>preview(await e.target.files[0].text())
 }
 function stats(){
@@ -154,7 +179,7 @@ function settings(){
  main.innerHTML='<h1>Settings</h1>'+panel('<h2>FSRS scheduling</h2><label>New cards per day<input id=limit type=number min=0 max=999 value="'+db.limit+'"></label><label>Target retention (%)<input id=target type=number min=70 max=97 value="'+db.target+'"></label>'+button('Save preferences',()=>{
  for(let k of ['limit','target']){let e=$('#'+k);if(!e.value||!e.checkValidity())return alert('Check the range')}
  db.limit=+$('#limit').value;db.target=+$('#target').value;save();go()
- },'go'))+panel('<h2>Device backup</h2><p>Cards and progress are local. Export before switching devices or clearing browser data.</p>'+button('Download backup',()=>download('recall.json',JSON.stringify(db)))+'<label>Restore and replace collection<input id=restore type=file accept=".json"></label>')+'<small>Space reveals · 1–4 rate · ts-fsrs 5.2.3 · <a href="FSRS-LICENSE.txt">License</a></small>'
+ },'go'))+panel('<h2>Device backup</h2><p>Published cards come from the <a href="../knowledge/cards.json">public collection</a>. Your copy, personal cards, edits and review history stay in this browser or installed app. Download a backup before switching devices or clearing data.</p>'+button('Download backup',()=>download('recall.json',JSON.stringify(db)))+'<label>Restore and replace collection<input id=restore type=file accept=".json"></label>')+'<small>Space reveals · 1–4 rate · ts-fsrs 5.2.3 · <a href="FSRS-LICENSE.txt">License</a></small>'
  $('#restore').onchange=async e=>{
  try{
  let b=JSON.parse(await e.target.files[0].text())

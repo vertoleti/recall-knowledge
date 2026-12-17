@@ -1,6 +1,6 @@
 # Recall — Knowledge
 
-Independent mobile-first knowledge app. This is the independent recall-knowledge repository. Until repository visibility is changed to private, add only public, non-sensitive learning material. No Venn integration or vocabulary sync. Knowledge cards are stored in ../knowledge/cards.json.
+Independent mobile-first knowledge app. This is the independent recall-knowledge repository. Until repository visibility is changed to private, add only public, non-sensitive learning material. No Venn integration or vocabulary sync. The public starter collection is in ../knowledge/cards.json. The working collection, imports, edits and review history are in browser localStorage under recall-knowledge-v1.
 
 ## Card-writing workflow for ChatGPT
 
@@ -11,7 +11,8 @@ JSON fields:
 - deck: hierarchical label, e.g. "History / Middle East"
 - front: question
 - back: concise answer
-- extra: optional context, explanation or attribution
+- context: explanation shown after revealing the answer
+- topic: optional label for practice within a deck
 - type: basic, map, image, cloze, timeline, concept
 - tags: array of strings
 - source: optional source URL
@@ -24,6 +25,4 @@ Example: {"id":"geography-demo-001","deck":"Geography / Europe","front":"Which s
 
 ## Hosting and privacy
 
-The repository was public at migration; no deployment or visibility change has been performed. Serve the repository root over HTTPS behind access control, with app/index.html as the app route. Do not publish private decks via public GitHub Pages or embed GitHub access tokens in JavaScript. For a public shell deployment, keep content behind a separate authenticated endpoint or import files manually. After the site is deployed, open the URL in Safari, use Share > Add to Home Screen > Open as Web App.
-
-Sync fetches only the knowledge JSON on the same origin. On failure it retains the existing local library. Local review history is not sent to GitHub; export a backup and import it on another device. Scheduling is a simple interval algorithm, not FSRS, and does not import Anki scheduling history. Map and image cards currently support static media rather than clickable geographic questions. External images need network access unless separately cached. The app is a first implementation and requires browser/device testing before relying on it.
+The public GitHub Pages app serves the starter collection and caches it for offline use. Import personal cards from JSON in the app. Imports and reviews are stored on that device and are never pushed to the repository. Settings → Download backup exports the complete collection, including FSRS schedules. Restoring a backup replaces the local collection.
