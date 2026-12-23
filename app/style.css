@@ -28,3 +28,32 @@
  .deck-row summary:before{left:11px}
  .deck-row>button{right:9px;min-width:82px;padding-inline:9px}
 }
+
+/* Recall brand and study face */
+header strong{display:flex;align-items:center;gap:10px;color:#090f37;letter-spacing:-.6px}
+header strong img{width:36px;border-radius:10px}
+body{background:#f4f6fa;color:#142446}
+.hero,#add,.go{background:#0a133d}
+.hero button{color:#07183d;background:#61f1d1}
+.hero:after{background:repeating-radial-gradient(ellipse,#47e3f451 0 1px,transparent 2px 12px)}
+button:hover,.on{background:#e1effe;color:#104599}
+small,label{color:#536681}
+a{color:#164e9f}
+progress{height:6px;accent-color:#087c87}
+main:has(#controls){max-width:740px}
+article:has(.question){border:1px solid #dfe6f2;box-shadow:0 8px 30px #1d365309;padding:clamp(20px,4vw,36px)}
+.subject,.label,aside b{display:block;font:700 11px/1.5 system-ui;letter-spacing:1.2px;text-transform:uppercase;color:#086967;margin-bottom:10px}
+.question{letter-spacing:-.45px;line-height:1.22;font-size:clamp(26px,4vw,36px);margin:18px 0 12px}
+.label{border-top:1px solid #dee5ee;padding-top:18px;margin-top:24px}
+.answer{border:0;padding:0;font-size:19px;line-height:1.46;font-weight:550}
+aside{background:#edf8f6;color:#21464c;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.5;margin:14px 0;white-space:pre-wrap}
+aside b{margin-bottom:4px}
+.citation,.more{font-size:13px;margin-top:12px;color:#536681}
+.more summary{cursor:pointer}
+#controls{scroll-margin-bottom:calc(86px + env(safe-area-inset-bottom))}
+#controls>.go{width:100%;min-height:52px}
+.ratings button{line-height:1.5;font-variant-numeric:tabular-nums}
+.ratings button:nth-child(2){background:#fff1d8}
+.ratings button:nth-child(4){background:#e3edff}
+#copies .row{justify-content:space-between;margin:6px 0}
+[hidden]{display:none!important}
