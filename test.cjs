@@ -200,6 +200,57 @@ await click('Import')
 await p.fill('#paste',JSON.stringify([{front:'Why did it happen?',back:'Unclear.'},{front:'When did Syria join and why?',back:'Wrong.'},{front:'What was the date? Who won?',back:'Wrong.'}]))
 await click('Preview')
 assert.equal(await p.locator('.pick:disabled').count(),3)
+// Simulate an absent IndexedDB global, access denial and a browser with no durable storage.
+for(const restriction of ['missing','denied','temporary']){
+ const context=await b.newContext({viewport:{width:402,height:850}})
+ const restricted=await context.newPage()
+ restricted.setDefaultTimeout(5000)
+ const errors=[]
+ restricted.on('pageerror',e=>errors.push(e.message))
+ await restricted.addInitScript(setting=>{
+  if(location.search==='?normal')return
+  const denied={configurable:true,get(){throw new DOMException('Blocked','SecurityError')}}
+  if(setting==='denied')Object.defineProperty(window,'indexedDB',denied)
+  else delete window.indexedDB
+  if(setting==='temporary')Object.defineProperty(window,'localStorage',denied)
+  Object.defineProperty(navigator,'serviceWorker',denied)
+ },restriction)
+ const url='http://127.0.0.1:8145/app/'
+ await restricted.goto(url)
+ await restricted.getByText('Start review →').click()
+ assert.equal(await restricted.evaluate(()=>Vault.mode),restriction==='temporary'?'session':'browser')
+ await restricted.getByText('Show answer').click()
+ await restricted.keyboard.press('3')
+ await restricted.waitForFunction(()=>!saving&&db.log.length===1)
+ const [dl]=await Promise.all([restricted.waitForEvent('download'),restricted.getByText('Save backup').click()])
+ const exported=JSON.parse(require('node:fs').readFileSync(await dl.path(),'utf8'))
+ assert.equal(exported.log.length,1)
+ await restricted.reload()
+ await restricted.getByText('Start review →').waitFor()
+ assert.equal(await restricted.evaluate(()=>db.log.length),restriction==='temporary'?0:1)
+ await restricted.getByText('Settings',{exact:true}).click()
+ await restricted.locator('#copies button').first().waitFor()
+ if(restriction!=='temporary'){
+  await restricted.goto(url+'?normal')
+  await restricted.getByText('Start review →').waitFor()
+  assert.equal(await restricted.evaluate(()=>Vault.mode),'database')
+  assert.deepEqual(await restricted.evaluate(()=>db.reviews),exported.reviews)
+  await restricted.reload()
+  await restricted.getByText('Start review →').waitFor()
+  assert.equal(await restricted.locator('#storageNotice').count(),0)
+  await restricted.goto(url)
+  await restricted.getByText('Start review →').click()
+  await restricted.keyboard.press('Enter')
+  await restricted.keyboard.press('Enter')
+  await restricted.waitForFunction(()=>!saving&&db.log.length===2)
+  await restricted.goto(url+'?normal')
+  await restricted.getByText('Save other copy').waitFor()
+  assert.equal(await restricted.evaluate(()=>db.log.length),1)
+  assert.equal(await restricted.evaluate(()=>Vault.alternate.log.length),2)
+ }
+ assert.deepEqual(errors,[])
+ await context.close()
+}
 console.log('PASS')
 }finally{await b.close()}
 })()

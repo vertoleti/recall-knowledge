@@ -209,7 +209,7 @@ async function addSelected(){
  if(!items.length)return alert('Select at least one valid card.')
  if(items.some(issue))return alert('Fix the flagged questions before importing.')
  const updates=excelBatch?items.filter(c=>db.cards[c.id]).length:0
- if(updates&&!confirm('Update '+updates+' matching cards and retain their review history? A recovery copy will be saved.'))return
+ if(updates&&!confirm('Update '+updates+' matching cards and retain their review history? A recovery copy will be made.'+(Vault.mode==='session'?' It lasts only for this session.':'')))return
  for(const c of items){
   delete c._selected
   if(!excelBatch&&db.cards[c.id])c.id=uid()
@@ -286,12 +286,30 @@ function linkControls(){
  return '<h3>Linked folder</h3><p>Choose a dedicated private folder. Recall merges Recall Sync.json when linked, then writes after each save while this tab is open. If another device changes the file, writes pause until you link again. Use one device at a time.</p>'+
  row((SyncFile.linked?button('Disconnect folder',()=>{SyncFile.disconnect();go('Settings')}):button('Link folder',linkFolder))+'<small>'+esc(SyncFile.status)+'</small>')
 }
+function recoveryInfo(){
+ if(Vault.mode==='session')return 'Temporary session. Download a backup before closing or reloading this page. Changes and recovery copies disappear when it closes.'
+ if(Vault.mode==='browser')return 'Limited browser storage. Recall can keep one recovery copy when space permits. Download a backup regularly.'
+ return 'Recall keeps up to seven daily copies and seven safety copies in this browser. Clearing site data removes them. Keep a separate download.'
+}
+function storageNotice(){
+ if(Vault.mode==='database'&&!Vault.alternate)return
+ const notice=document.createElement('div')
+ notice.id='storageNotice'
+ notice.setAttribute('role','status')
+ const temporary=Vault.mode==='session'
+ notice.classList.toggle('temporary',temporary)
+ const title=temporary?'Temporary session':Vault.alternate?'Separate browser copy found':'Limited browser storage'
+ const detail=temporary?'Changes disappear on reload. Save a backup before leaving.':Vault.alternate?'Your main collection is open. Download the other copy and merge it in Settings if needed.':'Saved in this browser only. A previous database may be unavailable. Keep a backup.'
+ notice.innerHTML='<div><b>'+title+'</b><div>'+detail+'</div></div><button type="button">'+(Vault.alternate?'Save other copy':'Save backup')+'</button>'
+ notice.querySelector('button').onclick=Vault.alternate?()=>download('recall-browser-copy.json',JSON.stringify(Vault.alternate)):backup
+ $('header').after(notice)
+}
 function settings(){
  main.innerHTML='<h1>Settings</h1>'+panel('<h2>Study pace</h2><p>Set how many new cards to introduce each day. Due reviews always come first.</p><div class=pace><label>New cards per day<input id=limit type=number min=0 max=999 value="'+db.limit+'"></label><label>Target retention (%)<input id=target type=number min=70 max=97 value="'+db.target+'"></label></div><input id=retention aria-label="Target retention" type=range min=70 max=97 value="'+db.target+'"><small>70% · Longer intervals <span style="float:right">97% · More reviews</span></small><h3>Next 30 days</h3><div id=plan></div>'+button('Save preferences',async()=>{
  for(let k of ['limit','target']){let e=$('#'+k);if(!e.value||!e.checkValidity())return alert('Check the range')}
  db.limit=+$('#limit').value;db.target=+$('#target').value;await save();go()
  },'go'))+panel('<h2>Sync devices</h2><p>Save a copy to a private folder such as iCloud Drive. On the other device, merge that file, then save the merged copy back. Repeat on the first device to pick up changes. This is manual. Files include all cards and history in plain text.</p>'+button('Download backup',backup,'go')+'<label>Merge from another device<input id=merge type=file accept=".json"></label><small>Latest edits and latest schedules win separately. Both rating histories are retained. Preferences stay local.</small>'+linkControls())+
- panel('<h2>Recovery</h2><p>Recall keeps seven daily copies and seven recent safety copies in this browser. Clearing site data removes them. Keep a separate download.</p><div id=copies></div><label>Restore and replace collection<input id=restore type=file accept=".json"></label><div id=persistence></div>')+
+ panel('<h2>Recovery</h2><p>'+recoveryInfo()+'</p><div id=copies></div><label>Restore and replace collection<input id=restore type=file accept=".json"></label><div id=persistence></div>')+
  '<small>Enter reveals or rates Good · Backspace rates Again · Space reveals · 1–4 rate · ts-fsrs 5.2.3 · <a href="FSRS-LICENSE.txt">License</a></small>'
  Planner.attach()
  for(const id of ['restore','merge']){
@@ -310,7 +328,7 @@ function settings(){
   copies.innerHTML=keys.reverse().map(k=>row('<small>'+esc(new Date(+k.split(' · ')[0]).toLocaleString()+' · '+k.split(' · ')[1])+'</small>'+button('Restore',async()=>replaceCollection(validateCollection(await Vault.recover(k)),false)))).join('')
  })
  const status=$('#persistence')
- if(navigator.storage?.persist)navigator.storage.persisted().then(granted=>{
+ if(Vault.mode==='database'&&navigator.storage?.persist&&navigator.storage.persisted)navigator.storage.persisted().then(granted=>{
   if(status.isConnected)status.innerHTML=granted?'Persistent storage enabled':button('Request persistent storage',async()=>{
    status.textContent=await navigator.storage.persist()?'Persistent storage enabled':'Browser declined. Keep a downloaded backup.'
   })
@@ -318,7 +336,7 @@ function settings(){
 }
 async function replaceCollection(incoming,merge,connect){
  const n=Object.keys(incoming.cards).length
- if(!confirm((merge?'Merge':'Replace all local data with')+' '+n+' cards and '+incoming.log.length+' ratings? A recovery copy will be saved.'+(connect?' This also updates Recall Sync.json after each save until this tab closes.':'')))return
+ if(!confirm((merge?'Merge':'Replace all local data with')+' '+n+' cards and '+incoming.log.length+' ratings? A recovery copy will be made.'+(Vault.mode==='session'?' It lasts only for this session.':'')+(connect?' This also updates Recall Sync.json after each save until this tab closes.':'')))return
  db=merge?combine(db,incoming):{...incoming,seeded:true}
  if(!merge)SyncFile.disconnect()
  if(connect)connect()
@@ -331,8 +349,11 @@ async function bootstrap(){
  try{
   const data=await Vault.load()
   db=validateCollection(data||{cards:{},reviews:{}})
+  storageNotice()
  }catch(e){
-  main.innerHTML='<h1>Could not open your collection</h1><p>'+esc(e.message)+'</p><p>Check browser storage access and reload. Your saved data has not been replaced.</p>'
+  document.body.inert=false
+  $('header').hidden=true
+  main.innerHTML='<h1>Could not open your collection</h1><p>'+esc(e.message)+'</p><p>Your saved data has not been replaced. Close other Recall tabs and retry.</p>'+button('Retry',()=>location.reload())
   return
  }
  document.body.inert=false
@@ -358,7 +379,9 @@ if(!db.seeded||!db.syriaHistory1||!db.syriaContext1||!db.philosophyContext1||!db
  db.seeded=true;await save(revised?"Before wording update":undefined);if(page==='Today'&&!dlg.open)go()
 }).catch(()=>{if(page==='Today')main.insertAdjacentHTML('beforeend','<p>Could not load starter cards. Reopen when online to retry.</p>')})
 }
-if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
+try{
+ if(navigator.serviceWorker?.register)navigator.serviceWorker.register('./sw.js').catch(()=>{})
+}catch{ /* Offline caching is optional in restricted browsers. */ }
 
 }
 bootstrap()

@@ -4,11 +4,12 @@ const Vault = (() => {
   const legacy = 'recall-knowledge-v1'
   function open() {
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open('recall-knowledge', 1)
+      const req = globalThis.indexedDB.open('recall-knowledge', 1)
       req.onupgradeneeded = () => {
         req.result.createObjectStore('collection')
         req.result.createObjectStore('copies')
       }
+      req.onblocked = () => reject(Error('Close older Recall tabs and reload to finish opening the database.'))
       req.onerror = () => reject(req.error)
       req.onsuccess = () => {
         connection = req.result
@@ -25,21 +26,90 @@ const Vault = (() => {
       req.onerror = () => reject(req.error)
     })
   }
+  // A restricted browser may expose neither IndexedDB nor writable Web Storage.
+  // Keep this copy separate from both IndexedDB and the old v1 migration source.
+  const fallbackKey = 'recall-knowledge-browser-v2'
+  let mode = 'database', previous = null, recovery = null, alternate = null
+  function loadBrowserStorage() {
+    let raw, old
+    try {
+      const store = globalThis.localStorage
+      raw = store.getItem(fallbackKey)
+      old = store.getItem(legacy)
+      const probe = fallbackKey + '-probe'
+      store.setItem(probe,'1')
+      store.removeItem(probe)
+      mode = 'browser'
+    } catch {
+      mode = 'session'
+    }
+    if (!raw) return old ? JSON.parse(old) : null
+    previous = raw
+    const record = JSON.parse(raw)
+    if (!record?.data) throw Error('The saved browser copy could not be read.')
+    recovery = record.recovery
+    return record.data
+  }
+  function writeBrowserStorage(data, reason) {
+    const now = Date.now()
+    const old = previous && JSON.parse(previous)
+    const date = new Date(now).toDateString()
+    const snapshot = reason || old?.date !== date
+    const copy = snapshot ? {key:now+' · '+(reason || 'Daily'), data:old?.data || data} : recovery
+    if (mode === 'session') {
+      previous = JSON.stringify({data,date})
+      recovery = copy
+      return
+    }
+    const store = globalThis.localStorage
+    if (store.getItem(fallbackKey) !== previous) throw Error('Another tab saved changes. Reload to use its copy.')
+    const token = crypto.randomUUID()
+    let raw = JSON.stringify({data,date,recovery:copy,token})
+    try {
+      store.setItem(fallbackKey,raw)
+      recovery = copy
+    } catch (error) {
+      // Never drop a pre-restore safety copy to force a destructive replacement.
+      if (reason || error.name !== 'QuotaExceededError') throw error
+      raw = JSON.stringify({data,date,token})
+      store.setItem(fallbackKey,raw)
+      recovery = null
+    }
+    previous = raw
+  }
   async function load() {
-    await open()
-    const current = await read('collection', 'current')
+    let current
+    try {
+      if (!globalThis.indexedDB?.open) return loadBrowserStorage()
+      await open()
+      current = await read('collection', 'current')
+    } catch (error) {
+      if (mode !== 'database' || !['SecurityError','NotAllowedError','NotSupportedError','InvalidStateError','UnknownError'].includes(error.name)) throw error
+      return loadBrowserStorage()
+    }
+    let raw, old
+    try {
+      raw = globalThis.localStorage.getItem(fallbackKey)
+      old = globalThis.localStorage.getItem(legacy)
+    } catch { /* IndexedDB can work even when localStorage is blocked. */ }
     if (current) {
       revision = current.revision
+      if(raw){
+        try {
+          const copy=JSON.parse(raw)
+          if(copy?.data && (!copy.token || copy.token!==current.importedBrowserCopy)) alternate=copy.data
+        } catch { /* A broken secondary copy must not block the primary collection. */ }
+      }
       return current.data
     }
-    const raw = localStorage.getItem(legacy)
-    if (!raw) return null
-    const data = JSON.parse(raw)
-    await write(data, 'Migration')
-    // Leave the original intact as a fallback for older clients.
+    if (!raw && !old) return null
+    const copy = raw && JSON.parse(raw)
+    const data = validateCollection(raw ? copy.data : JSON.parse(old))
+    await write(data, 'Migration', copy?.token)
     return data
   }
-  function write(data, reason) {
+  function write(data, reason, importedBrowserCopy) {
+    if(mode !== 'database') return writeBrowserStorage(data,reason)
     return new Promise((resolve, reject) => {
       const tx = connection.transaction(['collection','copies'], 'readwrite')
       const store = tx.objectStore('collection'), copies = tx.objectStore('copies')
@@ -64,11 +134,17 @@ const Vault = (() => {
             }
           }
         }
-        store.put({revision:revision+1, data, daily}, 'current')
+        store.put({revision:revision+1, data, daily, importedBrowserCopy:importedBrowserCopy ?? prev?.importedBrowserCopy}, 'current')
       }
     })
   }
-  return { load, write, copies:() => read('copies'), recover:key => read('copies', key) }
+  return {
+    load, write,
+    get mode(){return mode},
+    get alternate(){return alternate},
+    copies:async()=>mode==='database'?read('copies'):(recovery?[recovery.key]:[]),
+    recover:async key=> mode==='database'?read('copies',key):recovery?.key===key?recovery.data:null
+  }
 })()
 
 function validateCollection(input) {

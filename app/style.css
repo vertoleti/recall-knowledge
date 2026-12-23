@@ -113,3 +113,6 @@ main:has(#grid) h1{margin:0}
  .filters{gap:6px;margin-top:10px}
  .filters #find,.filters select{padding:7px}
 }
+#storageNotice{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#e6f2fb;color:#173856;padding:9px max(14px,5%);font-size:13px;line-height:1.36}
+#storageNotice.temporary{background:#fff0db;color:#78390b}
+#storageNotice button{flex:none;padding:8px;font-size:12px}

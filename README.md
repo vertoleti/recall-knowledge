@@ -34,3 +34,7 @@ Cards shows a sortable, searchable grid. Select a cell to edit, press Enter to s
 Use one row per question in sheet1. Question and Answer are required. Keep the ID column to update matching cards and retain schedules. Leave IDs empty for new cards. Review changed rows in the preview before selecting updates. Missing rows do not delete cards. Workbooks carry text only. Use the JSON backup for media and review history. Plain values only, 10 MB compressed and 24 MB for extracted sheet and string data. Excel processing uses the bundled fflate 0.8.2 UMD distribution under MIT, see app/FFLATE-LICENSE.txt.
 
 New questions and imports are checked for common multi-part and ambiguous wording. These checks cannot certify meaning or truth. Check each card alone without the surrounding material. The Check wording filter helps find older cards to revise.
+
+## Restricted browsers
+
+If IndexedDB is unavailable, Recall uses a separate browser copy in localStorage with room for up to one recovery snapshot. A notice identifies this mode. Existing IndexedDB data stays in place. When IndexedDB returns, an empty database imports the browser copy. If both have independent data, the main collection opens with a Save other copy button. Use Settings → Merge from another device to review that downloaded copy. If neither storage API is writable, the temporary session loses changes on reload. Use Save backup before closing. Keep Lockdown Mode enabled and avoid clearing site data.
