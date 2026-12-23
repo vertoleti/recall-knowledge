@@ -26,3 +26,7 @@ Example: {"id":"geography-demo-001","deck":"Geography / Europe","front":"Which s
 ## Hosting and privacy
 
 The public GitHub Pages app serves the starter collection and caches it for offline use. Import personal cards from JSON in the app. Imports and reviews are stored on that device and are never pushed to the repository. Settings → Download backup exports the complete collection, including FSRS schedules. Restore replaces the local collection. Merge combines histories with a second device. See the root README for private folder sync and recovery.
+
+## Atomic card standard
+
+One card tests one independently gradable answer. State the subject explicitly. Specify country, date, institution or school of thought wherever needed. Hide the deck, source and every other card and read the question again. Split lists, paired definitions, dates and causes into separate questions. Move examples and nuance to Context. Use one question mark or a single cloze. Check for near-duplicates and unsupported claims before publishing. Preserve IDs for the same learning objective and assign new IDs to new questions. Test the starter deck against issue() in quality.js.

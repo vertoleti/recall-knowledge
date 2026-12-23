@@ -20,3 +20,17 @@ Recall migrates the existing browser collection to IndexedDB on first use and le
 - On browsers offering Link folder, choose a dedicated private synced folder. Recall merges Recall Sync.json when linked and updates it after saves while the tab is open. Reconnect each session. Allow the file to finish syncing before switching devices. A changed file pauses writes until you reconnect. Cloud provider conflicts can still occur. iPhone users can transfer downloads with Files.
 - Restore replaces all local data and disconnects the folder. Recovery keeps up to seven daily snapshots made on first save and seven safety snapshots including pre-restore and pre-merge copies. These are local to this installation.
 - The scheduled review queue prioritises due cards. Learning steps due again today return when due, including while the end screen remains open. Practice never rates cards. Card details after reveal show the current FSRS estimate when a memory state exists.
+
+## Study pace and shortcuts
+
+Settings → Study pace previews 30 days using the bundled FSRS scheduler. Select a plan or change the daily new-card cap and desired retention, then save. Current due dates are preserved. The estimate samples up to 120 previously scheduled cards and 120 introductions separately. It assumes daily on-time reviews, Good on novel cards and a deterministic sample of Good and Again using the model’s recall probabilities thereafter. The simulated recall count includes introduced cards only. Minutes use the recent median time, with a 15-second fallback. These scenarios are comparisons, not measured outcomes.
+
+Enter reveals, then rates Good. Backspace rates Again after reveal. In practice Enter advances without rating. Space and 1–4 remain available. Form fields and focused interactive controls use ordinary keyboard behaviour.
+
+## Spreadsheet browser
+
+Cards shows a sortable, searchable grid. Select a cell to edit, press Enter to save, Shift+Enter for a line break, or Escape to cancel. Click a row number for the full editor. Export Excel includes all filtered results across pages. Import offers a blank template.
+
+Use one row per question in sheet1. Question and Answer are required. Keep the ID column to update matching cards and retain schedules. Leave IDs empty for new cards. Review changed rows in the preview before selecting updates. Missing rows do not delete cards. Workbooks carry text only. Use the JSON backup for media and review history. Plain values only, 10 MB compressed and 24 MB for extracted sheet and string data. Excel processing uses the bundled fflate 0.8.2 UMD distribution under MIT, see app/FFLATE-LICENSE.txt.
+
+New questions and imports are checked for common multi-part and ambiguous wording. These checks cannot certify meaning or truth. Check each card alone without the surrounding material. The Check wording filter helps find older cards to revise.

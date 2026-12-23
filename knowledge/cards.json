@@ -1,10 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "cards": [
     {
       "id": "classical-philosophy-001",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is an archē?",
+      "front": "In early Greek philosophy, what does the term archē mean?",
       "back": "A fundamental or originating principle of reality.",
       "type": "basic",
       "tags": [
@@ -18,8 +18,8 @@
     {
       "id": "classical-philosophy-002",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What did Thales identify as the fundamental principle?",
-      "back": "Water, according to Aristotle's account.",
+      "front": "According to Aristotle, what substance did Thales consider the origin of everything?",
+      "back": "Water.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -32,7 +32,7 @@
     {
       "id": "classical-philosophy-003",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What was Anaximander's apeiron?",
+      "front": "In Anaximander’s cosmology, what does apeiron mean?",
       "back": "The indefinite or boundless origin of things.",
       "type": "basic",
       "tags": [
@@ -46,8 +46,8 @@
     {
       "id": "classical-philosophy-004",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What characterizes Heraclitus's conception of reality?",
-      "back": "Change and the tension or unity of opposites within an intelligible order.",
+      "front": "How did Heraclitus explain the unity of opposites?",
+      "back": "Opposing forces can hold a whole together through tension.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -60,8 +60,8 @@
     {
       "id": "classical-philosophy-005",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Why does Parmenides challenge ordinary experience?",
-      "back": "He argues that genuine being cannot arise from non-being or perish into it.",
+      "front": "Why does Parmenides reject the idea that being can come from nothing?",
+      "back": "It would require treating non-being as something that exists.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -74,8 +74,8 @@
     {
       "id": "classical-philosophy-006",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What do Zeno of Elea's paradoxes challenge?",
-      "back": "Ordinary assumptions about motion and plurality.",
+      "front": "What familiar phenomenon does Zeno of Elea’s halfway paradox call into question?",
+      "back": "Motion.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -88,8 +88,8 @@
     {
       "id": "classical-philosophy-007",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are Empedocles's four roots?",
-      "back": "Earth, water, air and fire.",
+      "front": "Which of Empedocles’ four roots is missing from the list water, air and fire?",
+      "back": "Earth.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -102,8 +102,8 @@
     {
       "id": "classical-philosophy-008",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are the fundamental constituents of Democritean atomism?",
-      "back": "Atoms and void.",
+      "front": "In Democritus’ philosophy, what are the indivisible constituents of matter?",
+      "back": "Atoms.",
       "type": "basic",
       "tags": [
         "Presocratics",
@@ -116,8 +116,8 @@
     {
       "id": "classical-philosophy-009",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Why is the historical Socrates difficult to reconstruct?",
-      "back": "He left no known philosophical writings; surviving accounts differ.",
+      "front": "Why must historians rely on other authors to reconstruct Socrates’ philosophy?",
+      "back": "Socrates left no known philosophical writings.",
       "type": "basic",
       "tags": [
         "Socrates",
@@ -144,7 +144,7 @@
     {
       "id": "classical-philosophy-011",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is aporia?",
+      "front": "In a Socratic dialogue, what does aporia mean?",
       "back": "Puzzlement or an impasse in inquiry.",
       "type": "basic",
       "tags": [
@@ -158,8 +158,8 @@
     {
       "id": "classical-philosophy-012",
       "deck": "Philosophy / Classical philosophy",
-      "front": "On what charges was Socrates condemned in 399 BCE?",
-      "back": "Impiety and corrupting the youth.",
+      "front": "What religious charge did Socrates face at his trial in Athens in 399 BCE?",
+      "back": "Impiety.",
       "type": "basic",
       "tags": [
         "Socrates",
@@ -186,8 +186,8 @@
     {
       "id": "classical-philosophy-014",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is the central ethical question of Plato's Republic?",
-      "back": "What justice is and why one should live justly.",
+      "front": "Which virtue does Plato investigate through the ideal city in the Republic?",
+      "back": "Justice.",
       "type": "basic",
       "tags": [
         "Plato",
@@ -200,8 +200,8 @@
     {
       "id": "classical-philosophy-015",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What does Plato's cave allegory depict?",
-      "back": "The ascent from appearances toward understanding reality and the difficulty of educating others.",
+      "front": "In Plato’s allegory of the cave, what does the prisoner’s ascent represent?",
+      "back": "Progress from appearances towards understanding reality.",
       "type": "basic",
       "tags": [
         "Plato",
@@ -214,8 +214,8 @@
     {
       "id": "classical-philosophy-016",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are the three parts of the soul in the Republic?",
-      "back": "Reason, spirit and appetite.",
+      "front": "In Plato’s Republic, which part of the soul judges what is best overall?",
+      "back": "Reason.",
       "type": "basic",
       "tags": [
         "Plato",
@@ -228,7 +228,7 @@
     {
       "id": "classical-philosophy-017",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What does the Ring of Gyges test?",
+      "front": "What question about justice does the Ring of Gyges pose in Plato’s Republic?",
       "back": "Whether people would remain just if wrongdoing could go unpunished.",
       "type": "basic",
       "tags": [
@@ -242,8 +242,8 @@
     {
       "id": "classical-philosophy-018",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Why should philosophers rule according to Plato?",
-      "back": "Their knowledge of the good equips them to govern wisely.",
+      "front": "In Plato’s Republic, what knowledge qualifies philosophers to rule?",
+      "back": "Knowledge of the good.",
       "type": "basic",
       "tags": [
         "Plato",
@@ -256,8 +256,8 @@
     {
       "id": "classical-philosophy-019",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are Aristotle's four causes?",
-      "back": "Material, formal, efficient and final.",
+      "front": "In Aristotle’s account of causation, which cause explains what an object is made of?",
+      "back": "The material cause.",
       "type": "basic",
       "tags": [
         "Aristotle",
@@ -270,7 +270,7 @@
     {
       "id": "classical-philosophy-020",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is a final cause?",
+      "front": "In Aristotle’s account of causation, what does the final cause explain?",
       "back": "The purpose or end for which something occurs or exists.",
       "type": "basic",
       "tags": [
@@ -326,7 +326,7 @@
     {
       "id": "classical-philosophy-024",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is phronēsis?",
+      "front": "In Aristotle’s ethics, what is phronēsis?",
       "back": "Practical wisdom.",
       "type": "basic",
       "tags": [
@@ -340,8 +340,8 @@
     {
       "id": "classical-philosophy-025",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What distinguishes correct from deviant constitutions in Aristotle's Politics?",
-      "back": "Correct regimes pursue the common advantage; deviant ones serve the rulers' private advantage.",
+      "front": "In Aristotle’s Politics, whose interests must a correct constitution serve?",
+      "back": "The common interest of the political community.",
       "type": "basic",
       "tags": [
         "Aristotle",
@@ -368,7 +368,7 @@
     {
       "id": "classical-philosophy-027",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is ataraxia?",
+      "front": "In Epicurean ethics, what does ataraxia mean?",
       "back": "Freedom from mental disturbance.",
       "type": "basic",
       "tags": [
@@ -382,8 +382,8 @@
     {
       "id": "classical-philosophy-028",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Why does Epicurus argue that death should not be feared?",
-      "back": "Death ends sensation; it is not something the dead experience.",
+      "front": "Why does Epicurus argue that being dead cannot cause suffering?",
+      "back": "Death ends sensation.",
       "type": "basic",
       "tags": [
         "Epicureanism",
@@ -396,8 +396,8 @@
     {
       "id": "classical-philosophy-029",
       "deck": "Philosophy / Classical philosophy",
-      "front": "How does Epicurus classify desires?",
-      "back": "Natural and necessary, natural but unnecessary, and empty desires.",
+      "front": "How would Epicurus classify the desire for water needed to survive?",
+      "back": "Natural and necessary.",
       "type": "basic",
       "tags": [
         "Epicureanism",
@@ -438,8 +438,8 @@
     {
       "id": "classical-philosophy-032",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are the three branches of Stoic philosophy?",
-      "back": "Logic, physics and ethics.",
+      "front": "Which branch of Stoic philosophy studies sound reasoning?",
+      "back": "Logic.",
       "type": "basic",
       "tags": [
         "Stoicism",
@@ -466,7 +466,7 @@
     {
       "id": "classical-philosophy-034",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What are preferred indifferents?",
+      "front": "In Stoic ethics, what is a preferred indifferent?",
       "back": "Things such as health that normally merit selection without constituting moral goodness.",
       "type": "basic",
       "tags": [
@@ -480,8 +480,8 @@
     {
       "id": "classical-philosophy-035",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What distinction opens Epictetus's Enchiridion?",
-      "back": "What depends on us, such as judgments, versus what does not.",
+      "front": "What criterion does Epictetus use to divide things at the start of the Enchiridion?",
+      "back": "Whether they are up to us.",
       "type": "basic",
       "tags": [
         "Stoicism",
@@ -508,7 +508,7 @@
     {
       "id": "classical-philosophy-037",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Who wrote the Meditations?",
+      "front": "Which Roman emperor wrote the philosophical reflections known as Meditations?",
       "back": "Marcus Aurelius.",
       "type": "basic",
       "tags": [
@@ -536,7 +536,7 @@
     {
       "id": "classical-philosophy-039",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is epochē?",
+      "front": "In Pyrrhonian scepticism, what does epochē mean?",
       "back": "Suspension of judgment.",
       "type": "basic",
       "tags": [
@@ -550,8 +550,8 @@
     {
       "id": "classical-philosophy-040",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Why is Pyrrhonism not the doctrine that nothing can be known?",
-      "back": "That doctrine would itself assert a disputed conclusion; the Pyrrhonist continues inquiry.",
+      "front": "Why would a Pyrrhonian sceptic hesitate to assert that nothing can be known?",
+      "back": "That assertion would itself commit the sceptic to a disputed claim.",
       "type": "basic",
       "tags": [
         "Skepticism",
@@ -578,8 +578,8 @@
     {
       "id": "classical-philosophy-042",
       "deck": "Philosophy / Classical philosophy",
-      "front": "How do Stoicism and Epicureanism differ on the ultimate good?",
-      "back": "Stoicism identifies virtue as the good; Epicureanism identifies pleasure.",
+      "front": "Would a Stoic regard pleasure as the highest good?",
+      "back": "No.",
       "type": "basic",
       "tags": [
         "Comparative philosophy",
@@ -587,13 +587,13 @@
       ],
       "source": "https://iep.utm.edu/ancient-greek-philosophy/",
       "sourceTitle": "Internet Encyclopedia of Philosophy",
-      "context": "Both schools may recommend simple living. Ask why each recommends it and their different accounts of the good become clearer."
+      "context": "For the Stoics the highest good is virtue. Epicurus instead gives pleasure that role."
     },
     {
       "id": "classical-philosophy-043",
       "deck": "Philosophy / Classical philosophy",
-      "front": "How does Aristotle differ from the Stoics on external goods?",
-      "back": "Aristotle recognizes their contribution to flourishing; Stoics deny that they are moral goods.",
+      "front": "In Aristotle’s ethics, can a lack of external goods impair flourishing?",
+      "back": "Yes, severe deprivation can impede flourishing.",
       "type": "basic",
       "tags": [
         "Comparative philosophy",
@@ -606,8 +606,8 @@
     {
       "id": "classical-philosophy-044",
       "deck": "Philosophy / Classical philosophy",
-      "front": "What is the central ethical ideal of ancient Cynicism?",
-      "back": "Virtue and self-sufficiency through freedom from unnecessary desires and conventions.",
+      "front": "What ideal did ancient Cynics pursue by reducing their dependence on possessions?",
+      "back": "Self-sufficiency.",
       "type": "basic",
       "tags": [
         "Comparative philosophy",
@@ -620,8 +620,8 @@
     {
       "id": "classical-philosophy-045",
       "deck": "Philosophy / Classical philosophy",
-      "front": "Who is the best-known ancient Cynic?",
-      "back": "Diogenes of Sinope.",
+      "front": "Which ancient Cynic philosopher came from Sinope?",
+      "back": "Diogenes.",
       "type": "basic",
       "tags": [
         "Comparative philosophy",
@@ -676,8 +676,8 @@
     {
       "id": "syria-history-004",
       "deck": "Syria / Modern history",
-      "front": "How did the mandate limit Syria’s ability to conduct diplomacy?",
-      "back": "France controlled Syria’s foreign relations.",
+      "front": "Who controlled Syria’s foreign relations under the League of Nations mandate?",
+      "back": "France.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -704,8 +704,8 @@
     {
       "id": "syria-history-006",
       "deck": "Syria / Modern history",
-      "front": "Which came first in Syria, US recognition of independence or the departure of French troops?",
-      "back": "US recognition came first, in 1944. French troops left in 1946.",
+      "front": "Did the United States recognise Syrian independence before or after the last French troops left Syria?",
+      "back": "Before the troop withdrawal.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -713,7 +713,7 @@
       ],
       "source": "https://history.state.gov/countries/syria",
       "sourceTitle": "US Office of the Historian · Syria",
-      "context": "A foreign government could recognise Syrian sovereignty while French forces remained on Syrian soil. That explains why histories of independence cite different dates."
+      "context": "The United States recognised independence in 1944. French troops left in 1946."
     },
     {
       "id": "syria-history-007",
@@ -746,7 +746,7 @@
     {
       "id": "syria-history-009",
       "deck": "Syria / Modern history",
-      "front": "What was the official name of the state Syria joined in 1958?",
+      "front": "What was the name of the state formed by Egypt and Syria in 1958?",
       "back": "The United Arab Republic (UAR).",
       "type": "basic",
       "tags": [
@@ -760,7 +760,7 @@
     {
       "id": "syria-history-010",
       "deck": "Syria / Modern history",
-      "front": "Why was Syria’s secession in 1961 a setback for pan-Arabism?",
+      "front": "Why was Syria’s withdrawal from the United Arab Republic in 1961 a setback for pan-Arabism?",
       "back": "It broke up the most prominent attempt to unite Arab countries in a single state.",
       "type": "basic",
       "tags": [
@@ -858,8 +858,8 @@
     {
       "id": "syria-history-017",
       "deck": "Syria / Modern history",
-      "front": "How did Hafez al-Assad change the private sector’s role after 1970?",
-      "back": "He gave private businesses more room to operate while the state retained economic control.",
+      "front": "How did Hafez al-Assad change the role of private enterprise in Syria after 1970?",
+      "back": "He allowed private businesses more room to operate.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -872,8 +872,8 @@
     {
       "id": "syria-history-018",
       "deck": "Syria / Modern history",
-      "front": "What did the 1973 war change about Israeli control of most of the Golan Heights?",
-      "back": "Israel retained control of most of the territory.",
+      "front": "Which country controlled most of the Golan Heights immediately after the 1973 Arab–Israeli war?",
+      "back": "Israel.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -886,8 +886,8 @@
     {
       "id": "syria-history-019",
       "deck": "Syria / Modern history",
-      "front": "What immediate outcome did Damascus seek to prevent when it intervened in Lebanon in 1976?",
-      "back": "The defeat of its Maronite Christian allies.",
+      "front": "Whose military defeat did Syria seek to prevent by intervening in Lebanon in 1976?",
+      "back": "Its Maronite Christian allies in Lebanon.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -914,8 +914,8 @@
     {
       "id": "syria-history-021",
       "deck": "Syria / Modern history",
-      "front": "How did the Syrian government end the February 1982 uprising in Hama?",
-      "back": "The army besieged and shelled the city, killing thousands, including many civilians.",
+      "front": "What military tactic did Syria’s army use against the Hama uprising in February 1982?",
+      "back": "A siege backed by heavy shelling.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -956,8 +956,8 @@
     {
       "id": "syria-history-024",
       "deck": "Syria / Modern history",
-      "front": "What happened to schoolchildren in Daraa that helped trigger protests in March 2011?",
-      "back": "Security forces detained and tortured them over anti-government graffiti.",
+      "front": "What action by Syrian security forces against schoolchildren helped trigger the March 2011 protests in Daraa?",
+      "back": "They detained children over anti-government graffiti.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -965,13 +965,13 @@
       ],
       "source": "https://www.hrw.org/reports/syria0611webwcover_0.pdf",
       "sourceTitle": "Human Rights Watch · We’ve Never Seen Such Horror",
-      "context": "The children had written anti-government slogans. Families demanding their release challenged the conduct of local officials, giving the protests an immediate local cause."
+      "context": "The children were tortured in detention. Families demanding their release challenged local officials."
     },
     {
       "id": "syria-history-025",
       "deck": "Syria / Modern history",
-      "front": "How did the government response to the first Daraa protests fuel further demonstrations?",
-      "back": "Security forces killed protesters, and funerals became occasions for renewed protest.",
+      "front": "How did funerals fuel the March 2011 protests in Daraa, Syria?",
+      "back": "They became public gatherings for renewed demonstrations.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1026,8 +1026,8 @@
     {
       "id": "syria-history-029",
       "deck": "Syria / Modern history",
-      "front": "What regional link did Iran risk losing if its Syrian ally fell?",
-      "back": "A route through Syria to supply Hezbollah in Lebanon.",
+      "front": "Which Lebanese group received supplies from Iran through Bashar al-Assad’s Syria?",
+      "back": "Hezbollah.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1054,8 +1054,8 @@
     {
       "id": "syria-history-031",
       "deck": "Syria / Modern history",
-      "front": "Why did the US-led coalition begin air operations in Syria in 2014?",
-      "back": "To fight ISIS, which controlled territory on both sides of the Iraqi–Syrian border.",
+      "front": "Which group did the US-led coalition target when it began air operations in Syria in 2014?",
+      "back": "ISIS.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1068,8 +1068,8 @@
     {
       "id": "syria-history-032",
       "deck": "Syria / Modern history",
-      "front": "How did Russia’s role in Syria change in September 2015?",
-      "back": "It began a direct air campaign in support of Assad’s government.",
+      "front": "What kind of direct military intervention did Russia launch in Syria in September 2015?",
+      "back": "An air campaign in support of Bashar al-Assad’s government.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1110,7 +1110,7 @@
     {
       "id": "syria-history-035",
       "deck": "Syria / Modern history",
-      "front": "Which major city did Assad’s forces regain in full in December 2016, depriving rebels of a key urban stronghold?",
+      "front": "Which major Syrian city did Bashar al-Assad’s forces regain in full in December 2016?",
       "back": "Aleppo.",
       "type": "basic",
       "tags": [
@@ -1124,8 +1124,8 @@
     {
       "id": "syria-history-036",
       "deck": "Syria / Modern history",
-      "front": "What changed for ISIS when it lost Baghouz in March 2019?",
-      "back": "It lost its last territorial enclave in Syria but continued operating as an insurgency.",
+      "front": "What was the territorial significance of ISIS losing Baghouz in Syria in March 2019?",
+      "back": "ISIS lost its last territorial enclave in Syria.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1138,8 +1138,8 @@
     {
       "id": "syria-history-037",
       "deck": "Syria / Modern history",
-      "front": "What diplomatic reversal did the Arab League make in May 2023 concerning Syria?",
-      "back": "It readmitted Syria after nearly twelve years of suspension.",
+      "front": "How did the Arab League change Syria’s membership status in May 2023?",
+      "back": "It readmitted Syria.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1166,8 +1166,8 @@
     {
       "id": "syria-history-039",
       "deck": "Syria / Modern history",
-      "front": "Why was Hezbollah less able to rescue Assad in late 2024 than earlier in the war?",
-      "back": "Its war with Israel had severely weakened its forces and leadership.",
+      "front": "Why was Hezbollah less able to support Bashar al-Assad militarily in Syria in late 2024?",
+      "back": "Its war with Israel had severely weakened its forces.",
       "type": "basic",
       "tags": [
         "Syria",
@@ -1180,7 +1180,7 @@
     {
       "id": "syria-history-040",
       "deck": "Syria / Modern history",
-      "front": "When did opposition forces enter Damascus and end Assad family rule?",
+      "front": "On what date did opposition forces enter Damascus and end Assad family rule in Syria?",
       "back": "8 December 2024.",
       "type": "basic",
       "tags": [
@@ -1190,6 +1190,258 @@
       "source": "https://researchbriefings.files.parliament.uk/documents/CBP-9381/CBP-9381.pdf#page=6",
       "sourceTitle": "House of Commons Library · Syrian civil war timeline",
       "context": "Hafez al-Assad took power in 1970 and his son succeeded him in 2000. The fall of Damascus ended 54 years of family rule."
+    },
+    {
+      "id": "classical-philosophy-046",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What feature of reality does Heraclitus illustrate with the image of a flowing river?",
+      "back": "Continual change.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "The river keeps its name even as new water flows through it."
+    },
+    {
+      "id": "classical-philosophy-047",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What does Zeno of Elea challenge in his arguments against plurality?",
+      "back": "The idea that many distinct things exist.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "His arguments ask what follows if we assume there are many things."
+    },
+    {
+      "id": "classical-philosophy-048",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which of Empedocles’ four roots is missing from the list earth, air and fire?",
+      "back": "Water.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Empedocles explained change by the mixing and separation of persistent roots."
+    },
+    {
+      "id": "classical-philosophy-049",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which of Empedocles’ four roots is missing from the list earth, water and fire?",
+      "back": "Air.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Empedocles explained change by the mixing and separation of persistent roots."
+    },
+    {
+      "id": "classical-philosophy-050",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which of Empedocles’ four roots is missing from the list earth, water and air?",
+      "back": "Fire.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Empedocles explained change by the mixing and separation of persistent roots."
+    },
+    {
+      "id": "classical-philosophy-051",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Democritus’ philosophy, what gives atoms space to move?",
+      "back": "The void.",
+      "type": "basic",
+      "tags": [
+        "Presocratics",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/presocratics/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Empty space is essential to the atomist explanation of motion."
+    },
+    {
+      "id": "classical-philosophy-052",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What charge concerning young Athenians did Socrates face in 399 BCE?",
+      "back": "Corrupting the youth.",
+      "type": "basic",
+      "tags": [
+        "Socrates",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy",
+      "context": "The prosecution questioned his influence on young Athenians."
+    },
+    {
+      "id": "classical-philosophy-053",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "What problem of education does Plato illustrate through the freed prisoner’s return to the cave?",
+      "back": "People may resist a teacher who challenges familiar beliefs.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "The other prisoners take the shadows they have always seen for reality."
+    },
+    {
+      "id": "classical-philosophy-054",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Plato’s Republic, which part of the soul is associated with anger and honour?",
+      "back": "Spirit.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "Spirit can help reason resist a tempting desire."
+    },
+    {
+      "id": "classical-philosophy-055",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Plato’s Republic, which part of the soul produces desires such as thirst?",
+      "back": "Appetite.",
+      "type": "basic",
+      "tags": [
+        "Plato",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "A person can feel thirsty while judging that drinking would be unwise."
+    },
+    {
+      "id": "classical-philosophy-056",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Aristotle’s account of causation, which cause explains the defining structure of a thing?",
+      "back": "The formal cause.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "The shape of a statue helps explain what makes the bronze a statue."
+    },
+    {
+      "id": "classical-philosophy-057",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Aristotle’s account of causation, which cause identifies the source of a change?",
+      "back": "The efficient cause.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "The sculptor brings about the transformation of bronze into a statue."
+    },
+    {
+      "id": "classical-philosophy-058",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Aristotle’s Politics, whose interests does a deviant constitution serve?",
+      "back": "The rulers’ private interests.",
+      "type": "basic",
+      "tags": [
+        "Aristotle",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "Aristotle uses the purpose of government to distinguish correct regimes from their deviations."
+    },
+    {
+      "id": "classical-philosophy-059",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How would Epicurus classify a desire for luxurious food when simple food would satisfy hunger?",
+      "back": "Natural but unnecessary.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy",
+      "context": "An expensive meal may be pleasant even if it is unnecessary to remove hunger."
+    },
+    {
+      "id": "classical-philosophy-060",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "How would Epicurus classify the desire for unlimited fame?",
+      "back": "An empty desire.",
+      "type": "basic",
+      "tags": [
+        "Epicureanism",
+        "ancient philosophy"
+      ],
+      "source": "https://openstax.org/books/introduction-philosophy/pages/4-2-classical-philosophy",
+      "sourceTitle": "OpenStax: Introduction to Philosophy",
+      "context": "The pursuit has no natural point of satisfaction."
+    },
+    {
+      "id": "classical-philosophy-061",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which branch of Stoic philosophy studies the natural world?",
+      "back": "Physics.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Stoic physics examines how nature works."
+    },
+    {
+      "id": "classical-philosophy-062",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "Which branch of Stoic philosophy studies how to live well?",
+      "back": "Ethics.",
+      "type": "basic",
+      "tags": [
+        "Stoicism",
+        "ancient philosophy"
+      ],
+      "source": "https://plato.stanford.edu/entries/stoicism/",
+      "sourceTitle": "Stanford Encyclopedia of Philosophy",
+      "context": "Stoic ethics treats virtue as the basis of a good life."
+    },
+    {
+      "id": "classical-philosophy-063",
+      "deck": "Philosophy / Classical philosophy",
+      "front": "In Stoic ethics, can losing external goods alone make someone morally worse?",
+      "back": "No.",
+      "type": "basic",
+      "tags": [
+        "Comparative philosophy",
+        "ancient philosophy"
+      ],
+      "source": "https://iep.utm.edu/ancient-greek-philosophy/",
+      "sourceTitle": "Internet Encyclopedia of Philosophy",
+      "context": "The Stoics locate moral worth in how a person chooses to act."
     }
   ]
 }

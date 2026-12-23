@@ -57,3 +57,59 @@ aside b{margin-bottom:4px}
 .ratings button:nth-child(4){background:#e3edff}
 #copies .row{justify-content:space-between;margin:6px 0}
 [hidden]{display:none!important}
+.pace{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pace input{margin-top:5px}
+#retention{display:block;padding:0;accent-color:#067e76}
+#plan table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+#plan th,#plan td{text-align:center;padding:6px 1px}
+#plan tr{border-bottom:1px solid #e1e7ef}
+#plan tbody tr:first-child{background:#e2f7f3;color:#075453;font-weight:bold}
+#plan button{padding:9px 5px;font-size:inherit;white-space:nowrap}
+#plan details{font-size:14px;margin:12px 0 20px;color:#536681}
+#plan summary{cursor:pointer}
+.keys{text-align:center;margin:12px auto 16px}
+.issue{color:#8b4115;background:#fff4e5;padding:10px;border-radius:8px}
+@media(max-width:520px){#plan table{font-size:12px}.pace label{font-size:12px}.keys{display:none}#controls{margin-bottom:16px}}
+main:has(#grid){max-width:1660px;padding:20px 2% 90px}
+main:has(#grid) h1{margin:0}
+.filters{margin-top:16px}
+.filters #find{flex:1;min-width:180px;margin:0}
+.filters select{max-width:45%;flex:0 1 auto}
+#grid{overflow:auto;max-height:calc(100dvh - 290px);min-height:240px;border:1px solid #cad5e2;background:white;border-radius:10px;margin-top:8px;overscroll-behavior:contain}
+#grid table{border-spacing:0;table-layout:fixed;width:max-content;min-width:100%;font:14px/1.4 system-ui;color:#142446}
+#grid th,#grid td{border-right:1px solid #dce4ee;border-bottom:1px solid #dce4ee;text-align:left;padding:0 8px;max-width:240px;overflow-wrap:anywhere;min-width:125px}
+#grid th{background:#eaf0f6;color:#486078;font-size:12px}
+#grid thead th{position:sticky;top:0;z-index:3}
+#grid tr>th:first-child{min-width:44px;position:sticky;left:0;text-align:center;z-index:2}
+#grid thead tr>th:first-child{z-index:4}
+#grid button{background:transparent;border:0;font-size:inherit;color:inherit;text-align:left;padding:9px 3px}
+#grid th button,#grid .cell{display:block;width:100%;border-radius:0}
+#grid .cell{font-weight:400;min-height:44px}
+#grid .cell span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#grid .cell:hover,#grid .cell:focus-visible{background:#def4f2;outline:2px solid teal;outline-offset:-2px}
+#grid td:has(.cell){padding:0}
+#grid button.cell{padding:7px 10px}
+#grid .front,#grid .back,#grid .context{width:clamp(224px,24vw,430px);max-width:430px}
+#grid .front .cell{font-weight:550}
+#grid .front{position:sticky;left:44px;background:white;z-index:1}
+#grid thead th:nth-child(2){left:44px;z-index:4}
+#grid tr:hover td{background:#f4f8fb}
+#grid .tools{display:flex;gap:6px}
+#grid textarea{margin:0;min-width:150px}
+#grid .tools button:hover{color:teal}
+@media(max-width:740px){
+ #grid .front,#grid thead th:nth-child(2){left:auto}
+ #grid .front{position:static}
+ #grid{max-height:calc(100dvh - 365px)}
+ .filters #find{flex-basis:100%}
+ .filters select{flex:1}
+}
+@media(max-width:740px){
+ .gridtop button{font-size:12px;padding:10px 8px}
+ .gridtop .row{gap:5px}
+ .gridtop #add,.gridtop .go{padding-inline:10px}
+ .gridtip{display:none}
+ #grid{max-height:calc(100dvh - 323px)}
+ .filters{gap:6px;margin-top:10px}
+ .filters #find,.filters select{padding:7px}
+}

@@ -2,6 +2,7 @@
 const $=s=>document.querySelector(s), main=$('main'),dlg=$('dialog'),
 esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),
 date=t=>new Date(t).toDateString(), today=()=>date(Date.now()),uid=()=>crypto.randomUUID()
+let excelBatch=false
 let db, saving=false, timer, session=[], startedAt
 let page='Today',deck='',query='',filter='',batch=[],last,queue=[],practice=false,startCount,shown=false,choices,typed=false
 const actions=[],button=(title,fn,cls='')=>'<button class="'+cls+'" data-n="'+(actions.push(fn)-1)+'">'+title+'</button>'
@@ -125,7 +126,7 @@ function study(){
  let c=queue[0]
  shown=false;startedAt=Date.now()
  let answer=c.front.includes('{{')?c.front.replace(/\{\{(?:c1::)?(.*?)\}\}/g,'$1')+'\n'+c.back:c.back
- main.innerHTML=row(button('← Finish',()=>go())+(last&&!practice?button('Undo',undo):'')+'<small>'+(practice?'Practice · No scheduling':'Review')+' · '+queue.length+' left</small>')+'<progress max="'+startCount+'" value="'+Math.max(0,startCount-queue.length)+'"></progress>'+panel('<div class="subject">'+esc(c.deck)+(c.topic?' · '+esc(c.topic):'')+'</div>'+(c.image&&/^data:image\/(png|jpeg|webp);base64,/.test(c.image)?'<img alt="Card illustration" src="'+esc(c.image)+'">':'')+'<p class="question">'+esc(question(c))+'</p>'+(typed?'<textarea id=attempt placeholder="Type your answer"></textarea>':'')+'<section hidden><div class="label">Answer</div><p class="answer">'+esc(answer)+'</p>'+studyDetails(c)+'</section>')+'<div id=controls>'+button('Show answer',reveal,'go')+'</div><br>'+row(button('Edit',()=>edit(c))+button('Bury today',async()=>{c.bury=today();touch(c);await save();advance()})+button('Suspend',async()=>{c.paused=true;touch(c);await save();advance()})+button(typed?'Hide typing':'Type answer',()=>{typed=!typed;go('Study')}))
+ main.innerHTML=row(button('← Finish',()=>go())+(last&&!practice?button('Undo',undo):'')+'<small>'+(practice?'Practice · No scheduling':'Review')+' · '+queue.length+' left</small>')+'<progress max="'+startCount+'" value="'+Math.max(0,startCount-queue.length)+'"></progress>'+panel('<div class="subject">'+esc(c.deck)+(c.topic?' · '+esc(c.topic):'')+'</div>'+(c.image&&/^data:image\/(png|jpeg|webp);base64,/.test(c.image)?'<img alt="Card illustration" src="'+esc(c.image)+'">':'')+'<p class="question">'+esc(question(c))+'</p>'+(typed?'<textarea id=attempt placeholder="Type your answer"></textarea>':'')+'<section hidden><div class="label">Answer</div><p class="answer">'+esc(answer)+'</p>'+studyDetails(c)+'</section>')+'<div id=controls>'+button('Show answer',reveal,'go')+'</div><small class=keys>'+(practice?'Enter · Reveal or next':'Enter · Reveal / Good &nbsp; Backspace · Again')+'</small>'+row(button('Edit',()=>edit(c))+button('Bury today',async()=>{c.bury=today();touch(c);await save();advance()})+button('Suspend',async()=>{c.paused=true;touch(c);await save();advance()})+button(typed?'Hide typing':'Type answer',()=>{typed=!typed;go('Study')}))
 }
 function reveal(){
  choices=practice?null:schedule(queue[0],new Date())
@@ -145,30 +146,30 @@ async function rate(i){
  await save();advance()
 }
 document.onkeydown=e=>{
- if(saving||e.repeat||page!=='Study'||!queue.length||dlg.open||e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey)return
- if(e.code==='Space'){e.preventDefault();if(!e.repeat&&!shown)reveal()}
- else if(shown&&!practice&&/^[1-4]$/.test(e.key))rate(+e.key)
-}
-function library(){
- main.innerHTML='<h1>Cards</h1><input id=find placeholder="Search questions, answers, tags or sources">'+row('<select id=deck><option value="">All decks</option>'+options([...new Set(all().map(c=>c.deck))])+'</select><select id=filter><option value="">All states</option>'+options(['Due','New','Suspended','Buried','Difficult','Missing source'])+'</select>')+'<div id=list></div>'
- for(let [id,v] of [['find',query],['deck',deck],['filter',filter]]){
- let el=$('#'+id);el.value=v;el.oninput=render
- }
- function render(){
- query=$('#find').value;deck=$('#deck').value||'';filter=$('#filter').value
- let a=all().filter(c=>match(c)&&[c.front,c.back,c.context,c.source,c.topic,tags(c)].join(' ').toLowerCase().includes(query.toLowerCase())&&(!filter||({Due:due(c)&&r(c),New:!r(c),Suspended:c.paused,Buried:c.bury===today(),Difficult:r(c)?.lapses>=2||r(c)?.difficulty>=8,'Missing source':!c.source})[filter]))
- $('#list').innerHTML='<p>'+a.length+' results</p>'+row(button('Practice results',()=>start(a.filter(active),true))+button('Export TSV',()=>download('cards.tsv','#separator:Tab\n#html:false\n#tags column:3\n'+a.map(c=>[question(c),c.back,tags(c).replaceAll(', ',' ')].map(v=>v.replace(/[\t\r\n]/g,' ')).join('\t')).join('\n'))))+a.map(c=>panel(meta(c)+'<b>'+esc(question(c))+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+source(c)+'<small>'+(c.paused?'Suspended':c.bury===today()?'Buried':r(c)?'Due '+new Date(r(c).due).toLocaleString():'New')+'</small>'+row(button('Edit',()=>edit(c))+button(c.paused?'Resume':'Suspend',async()=>{c.paused=!c.paused;touch(c);await save();render()})+button('Delete',async()=>{if(confirm('Remove card and its schedule?')){delete db.cards[c.id];delete db.reviews[c.id];db.removed[c.id]=true;last=null;touch(c);await save();render()}})))).join('')
- }
- render()
+ if(page!=='Study'||!queue.length||dlg.open||e.isComposing||e.defaultPrevented||
+    e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.isContentEditable||
+    e.target.closest('input,textarea,select,a,summary'))return
+ const enter=e.key==='Enter',bad=e.key==='Backspace',space=e.code==='Space'
+ if(!enter&&!bad&&!space&&!/^[1-4]$/.test(e.key))return
+ // Let keyboard navigation activate explicitly focused controls normally.
+ if((enter||space)&&e.target.closest('button:focus-visible')&&!e.repeat)return
+ e.preventDefault()
+ if(saving||e.repeat)return
+ if(enter||space){
+  if(!shown)reveal()
+  else if(enter)practice?advance():rate(3)
+ }else if(shown&&!practice)rate(bad?1:+e.key)
 }
 function edit(c={},draft=false){
- dlg.innerHTML='<form><h2>'+(c.id?'Edit':'Add')+' card</h2>'+['deck','front','back','context','topic','tags','source','sourceTitle','asOf'].map(k=>'<label>'+(({asOf:'AS OF · DATE',sourceTitle:'SOURCE TITLE',context:'CONTEXT · WHY DOES THIS MATTER?'})[k]||k.toUpperCase())+(k==='front'?' · Use {{words}} for one blank':'')+(k==='front'||k==='back'||k==='context'?'<textarea '+(k==='context'?'':'required')+' name="'+k+'">'+esc(c[k])+'</textarea>':'<input name="'+k+'" value="'+esc(k==='tags'?tags(c):k==='deck'?c.deck||deck||'General knowledge':c[k])+'">')+'</label>').join('')+'<label>Optional image (under 500 KB)<input type=file accept="image/png,image/jpeg,image/webp"></label><button class=go>Save card</button> <button type=button>Cancel</button></form>'
+ dlg.innerHTML='<form><h2>'+(c.id?'Edit':'Add')+' card</h2><p>Ask one clear question that stands on its own. Put supporting information in Context.</p><div id=warning role=alert></div>'+['deck','front','back','context','topic','tags','source','sourceTitle','asOf'].map(k=>'<label>'+(({asOf:'AS OF · DATE',sourceTitle:'SOURCE TITLE',context:'CONTEXT · WHY DOES THIS MATTER?'})[k]||k.toUpperCase())+(k==='front'?' · Use {{words}} for one blank':'')+(k==='front'||k==='back'||k==='context'?'<textarea '+(k==='context'?'':'required')+' name="'+k+'">'+esc(c[k])+'</textarea>':'<input name="'+k+'" value="'+esc(k==='tags'?tags(c):k==='deck'?c.deck||deck||'General knowledge':c[k])+'">')+'</label>').join('')+'<label>Optional image (under 500 KB)<input type=file accept="image/png,image/jpeg,image/webp"></label><button class=go>Save card</button> <button type=button>Cancel</button></form>'
  dlg.showModal();$('dialog [type=button]').onclick=()=>dlg.close()
  $('form').onsubmit=async e=>{
  e.preventDefault()
  let v=Object.fromEntries(new FormData(e.target))
  for(let k in v)v[k]=v[k].trim()
  if(!v.front||!v.back||!v.deck)return alert('Complete the deck and both sides.')
+ const problem=issue(v)
+ if(problem){$('#warning').textContent=problem;$('#warning').className='issue';$('#warning').scrollIntoView();return}
  let f=$('dialog [type=file]').files[0]
  if(f&&f.size>500000)return alert('Use a smaller image.')
  if(f)v.image=await new Promise(ok=>{let reader=new FileReader();reader.onload=()=>ok(reader.result);reader.readAsDataURL(f)})
@@ -199,26 +200,65 @@ function preview(raw){
  try{
  let json=/^\s*[\[{]/.test(raw)?JSON.parse(raw):raw.split(/\r?\n/).filter(x=>x.trim()&&!x.startsWith('#')).map(s=>{let [front,back,tags]=s.split('\t');return {front,back,tags}})
  if(json.reviews)throw Error('Restore backups in Settings.')
- batch=(json.cards||json).map(clean);go('Import')
+ excelBatch=false;batch=(json.cards||json).map(item=>{const c=clean(item);delete c._selected;return c});go('Import')
  }catch(e){alert('Check import. '+e.message)}
 }
 async function addSelected(){
- let count=0
- document.querySelectorAll('.pick').forEach((el,i)=>{if(el.checked){let c=batch[i];delete c._selected;if(db.cards[c.id])c.id=uid();db.cards[c.id]=c;delete db.removed[c.id];touch(c);count++}})
- await save();batch=[];alert(count+' added');go()
+ const checks=document.querySelectorAll('.pick')
+ const items=batch.filter((c,i)=>checks[i]?.checked)
+ if(!items.length)return alert('Select at least one valid card.')
+ if(items.some(issue))return alert('Fix the flagged questions before importing.')
+ const updates=excelBatch?items.filter(c=>db.cards[c.id]).length:0
+ if(updates&&!confirm('Update '+updates+' matching cards and retain their review history? A recovery copy will be saved.'))return
+ for(const c of items){
+  delete c._selected
+  if(!excelBatch&&db.cards[c.id])c.id=uid()
+  db.cards[c.id]=c;delete db.removed[c.id];touch(c)
  }
+ await save(updates?'Before Excel update':undefined)
+ batch=[];excelBatch=false;last=null;alert(items.length+' saved');go()
+}
 function inbox(){
- let ids=new Set(Object.keys(db.cards)),seen=new Set(all().map(norm))
- main.innerHTML='<h1>Import</h1><p>Paste a ChatGPT card set or choose a JSON or tab-separated file. Selected cards stay on this device. Recall does not upload them to GitHub.</p><details><summary>Prompt for ChatGPT</summary><p>From the attached text propose 10 standalone recall questions, including causes and consequences. Return only a JSON array with id, deck, front, back, context (one short explanation of why the answer matters), tags (array), source (document and page), sourceTitle. Keep answers short. Mark interpretations and omit unsupported claims.</p></details><textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file>'+row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{batch=(await published()).filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front);if(!batch.length)alert('Already up to date');go('Import')}catch(e){alert(e.message)}}))+(batch.length?'<h2>Review suggestions</h2>'+row(button('Add selected',addSelected,'go')+'<small id="selection" aria-live="polite"></small>')+batch.map(c=>{
- let existing=ids.has(c.id),dup=seen.has(norm(c));ids.add(c.id);seen.add(norm(c))
- return panel('<label><input class=pick type=checkbox '+((c._selected??!(existing||dup))?'checked':'')+'> '+(existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include')+'</label>'+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+row(source(c)+button('Edit',()=>edit(c,true))))
- }).join('')+button('Add selected',addSelected,'go'):'')
+ const ids=new Set(Object.keys(db.cards)),seen=new Set(all().map(norm))
+ main.innerHTML='<h1>Import</h1><p>Paste JSON or tab-separated cards, or select an Excel workbook. Use one question per row. Check that each answer makes sense without the deck or adjacent rows.</p>'+
+ row(button('Excel template',()=>Excel.exportFile([]))+button('Copy ChatGPT prompt',async()=>{try{await navigator.clipboard.writeText(cardPrompt);alert('Prompt copied')}catch{$('#prompt').open=true}}))+
+ '<details id=prompt><summary>Prompt for ChatGPT</summary><p>'+esc(cardPrompt)+'</p></details><small>Excel · Use the template or first sheet with Question and Answer headers. Retain IDs for updates or leave them blank for new cards. Missing rows never delete cards. Use plain values, not formulas.</small>'+
+ '<textarea id=paste placeholder="Paste JSON or tab-separated cards"></textarea><input type=file id=file accept=".json,.txt,.tsv,.xlsx">'+
+ row(button('Preview',()=>preview($('#paste').value),'go')+button('Check published deck',async()=>{try{
+ const cs=await published()
+ excelBatch=false;batch=cs.filter(c=>!db.cards[c.id]||db.cards[c.id].back!==c.back||db.cards[c.id].front!==c.front)
+ if(!batch.length)alert('Already up to date')
+ go('Import')
+ }catch(e){alert(e.message)}}))+
+ (batch.length?'<h2>Review suggestions</h2>'+row(button('Save selected',addSelected,'go')+(excelBatch?button('Select matching updates',()=>{document.querySelectorAll('.pick').forEach((el,i)=>{if(!el.disabled&&db.cards[batch[i].id])el.checked=true});$('.pick').dispatchEvent(new Event('change'))}):'')+'<small id="selection" aria-live="polite"></small>')+batch.map(c=>{
+ const existing=ids.has(c.id),dup=seen.has(norm(c)),problem=issue(c),update=excelBatch&&db.cards[c.id]
+ ids.add(c.id);seen.add(norm(c))
+ const check=!problem&&(c._selected??!(existing||dup))
+ const label=problem?'Edit before importing':update?'Update matching ID · keep schedule':existing?'ID conflict · import as separate copy':dup?'Possible duplicate':'Include'
+ return panel('<label><input class=pick type=checkbox '+(check?'checked':'')+(problem?' disabled':'')+'> '+label+'</label>'+
+ (problem?'<p class=issue>'+esc(problem)+'</p>':'')+meta(c)+'<b>'+esc(c.front)+'</b><p>'+esc(c.back)+'</p>'+contextNote(c)+
+ (update?'<details><summary>Compare current values</summary>'+Excel.fields.filter(k=>Excel.value(update,k)!==Excel.value(c,k)).map(k=>'<p>'+esc(k)+' · '+esc(Excel.value(update,k))+' → '+esc(Excel.value(c,k))+'</p>').join('')+'</details>':'')+
+ row(source(c)+button('Edit',()=>edit(c,true))))
+ }).join('')+button('Save selected',addSelected,'go'):'')
  if(batch.length){
   const count=()=>$('#selection').textContent=document.querySelectorAll('.pick:checked').length+' of '+batch.length+' selected'
   document.querySelectorAll('.pick').forEach(el=>el.onchange=count)
   count()
  }
- $('#file').onchange=async e=>preview(await e.target.files[0].text())
+ $('#file').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  e.target.value=''
+  try{
+   if(!/\.xlsx$/i.test(file.name))return preview(await file.text())
+   if(file.size>10000000)throw Error('Use a workbook smaller than 10 MB.')
+   const cards=Excel.read(new Uint8Array(await file.arrayBuffer()))
+   if(page!=='Import')return
+   batch=cards;excelBatch=true
+   if(!cards.length)alert('No new or changed rows.')
+   go('Import')
+  }catch(error){alert('Check the workbook. '+error.message)}
+ }
 }
 function stats(){
  let l=db.log,review=l.filter(x=>!x.new),a=all().filter(c=>r(c)&&active(c))
@@ -247,12 +287,13 @@ function linkControls(){
  row((SyncFile.linked?button('Disconnect folder',()=>{SyncFile.disconnect();go('Settings')}):button('Link folder',linkFolder))+'<small>'+esc(SyncFile.status)+'</small>')
 }
 function settings(){
- main.innerHTML='<h1>Settings</h1>'+panel('<h2>FSRS scheduling</h2><label>New cards per day<input id=limit type=number min=0 max=999 value="'+db.limit+'"></label><label>Target retention (%)<input id=target type=number min=70 max=97 value="'+db.target+'"></label>'+button('Save preferences',async()=>{
+ main.innerHTML='<h1>Settings</h1>'+panel('<h2>Study pace</h2><p>Set how many new cards to introduce each day. Due reviews always come first.</p><div class=pace><label>New cards per day<input id=limit type=number min=0 max=999 value="'+db.limit+'"></label><label>Target retention (%)<input id=target type=number min=70 max=97 value="'+db.target+'"></label></div><input id=retention aria-label="Target retention" type=range min=70 max=97 value="'+db.target+'"><small>70% · Longer intervals <span style="float:right">97% · More reviews</span></small><h3>Next 30 days</h3><div id=plan></div>'+button('Save preferences',async()=>{
  for(let k of ['limit','target']){let e=$('#'+k);if(!e.value||!e.checkValidity())return alert('Check the range')}
  db.limit=+$('#limit').value;db.target=+$('#target').value;await save();go()
  },'go'))+panel('<h2>Sync devices</h2><p>Save a copy to a private folder such as iCloud Drive. On the other device, merge that file, then save the merged copy back. Repeat on the first device to pick up changes. This is manual. Files include all cards and history in plain text.</p>'+button('Download backup',backup,'go')+'<label>Merge from another device<input id=merge type=file accept=".json"></label><small>Latest edits and latest schedules win separately. Both rating histories are retained. Preferences stay local.</small>'+linkControls())+
  panel('<h2>Recovery</h2><p>Recall keeps seven daily copies and seven recent safety copies in this browser. Clearing site data removes them. Keep a separate download.</p><div id=copies></div><label>Restore and replace collection<input id=restore type=file accept=".json"></label><div id=persistence></div>')+
- '<small>Space reveals · 1–4 rate · ts-fsrs 5.2.3 · <a href="FSRS-LICENSE.txt">License</a></small>'
+ '<small>Enter reveals or rates Good · Backspace rates Again · Space reveals · 1–4 rate · ts-fsrs 5.2.3 · <a href="FSRS-LICENSE.txt">License</a></small>'
+ Planner.attach()
  for(const id of ['restore','merge']){
   $('#'+id).onchange=async e=>{
    const file=e.target.files[0];if(!file)return
@@ -281,7 +322,7 @@ async function replaceCollection(incoming,merge,connect){
  db=merge?combine(db,incoming):{...incoming,seeded:true}
  if(!merge)SyncFile.disconnect()
  if(connect)connect()
- last=null;batch=[];queue=[]
+ last=null;batch=[];queue=[];excelBatch=false
  await save(merge?'Before merge':'Before restore')
  go()
 }
@@ -296,22 +337,25 @@ async function bootstrap(){
  }
  document.body.inert=false
  go()
-if(!db.seeded||!db.syriaHistory1||!db.syriaContext1||!db.philosophyContext1){
+if(!db.seeded||!db.syriaHistory1||!db.syriaContext1||!db.philosophyContext1||!db.atomic1){
  const loading=db
  published().then(async cs=>{
  if(saving||loading!==db)return
+ const upgrade=!db.atomic1&&cs.some(c=>c.id==='classical-philosophy-063')
+ const revised=upgrade&&reviseStarter(cs)
  const seen=new Set(all().map(norm))
  for(let c of cs){
   const local=db.cards[c.id]
   if(c.context && local && local.context===undefined && local.front===c.front && local.back===c.back)local.context=c.context
-  if(db.syriaHistory1)continue
-  if(db.seeded&&!c.id.startsWith('syria-history-'))continue
+  const extra=upgrade&&c.id.startsWith('classical-philosophy-')&&Number(c.id.slice(-3))>=46&&db.cards['classical-philosophy-001']
+  if(db.seeded&&!extra&&(db.syriaHistory1||!c.id.startsWith('syria-history-')))continue
   if(!db.cards[c.id]&&!db.removed[c.id]&&!seen.has(norm(c)))db.cards[c.id]=c
  }
- db.philosophyContext1=cs.filter(c=>c.id.startsWith("classical-philosophy-")&&c.context).length===45
+ db.philosophyContext1=cs.filter(c=>c.id.startsWith("classical-philosophy-")&&c.context).length>=45
  db.syriaContext1=cs.filter(c=>c.id.startsWith("syria-history-")&&c.context).length>=40
  db.syriaHistory1=cs.some(c=>c.id==='syria-history-040')
- db.seeded=true;await save();if(page==='Today'&&!dlg.open)go()
+ if(upgrade)db.atomic1=true
+ db.seeded=true;await save(revised?"Before wording update":undefined);if(page==='Today'&&!dlg.open)go()
 }).catch(()=>{if(page==='Today')main.insertAdjacentHTML('beforeend','<p>Could not load starter cards. Reopen when online to retry.</p>')})
 }
 if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js')
